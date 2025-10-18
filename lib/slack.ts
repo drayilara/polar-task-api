@@ -1,0 +1,246 @@
+/**
+ * Format Slack message with blocks for better readability
+ */
+export function formatSlackMessage(type: "support" | "feedback", data: any): any {
+  const isAnonymous = data.metadata.user.uid === "anonymous"
+  const userDisplay = isAnonymous
+    ? `Anonymous User${data.metadata.user.email ? ` (${data.metadata.user.email})` : " (from auth screen)"}`
+    : `${data.metadata.user.displayName || "Unknown"} (${data.metadata.user.email || "No email"})`
+
+  if (type === "support") {
+    const categoryLabels: Record<string, string> = {
+      bug_report: "🐛 Bug Report",
+      feature_request: "✨ Feature Request",
+      general_question: "❓ General Question",
+      account_issue: "👤 Account Issue",
+      technical_support: "🔧 Technical Support",
+    }
+
+    const categoryLabel = categoryLabels[data.category] || data.category
+
+    const blocks: any[] = [
+      {
+        type: "header",
+        text: {
+          type: "plain_text",
+          text: `New Support Request: ${categoryLabel}`,
+        },
+      },
+      {
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*User:* ${userDisplay}`,
+        },
+      },
+      {
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Message:*\n${data.message}`,
+        },
+      },
+    ]
+
+    // Add workspace info if not anonymous
+    if (!isAnonymous && data.metadata.workspace.name) {
+      blocks.push({
+        type: "section",
+        fields: [
+          {
+            type: "mrkdwn",
+            text: `*Workspace:*\n${data.metadata.workspace.name}`,
+          },
+          {
+            type: "mrkdwn",
+            text: `*Role:*\n${data.metadata.workspace.role || "N/A"}`,
+          },
+        ],
+      })
+      blocks.push({
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Workspace ID:* ${data.metadata.workspace.id || "N/A"}`,
+        },
+      })
+    }
+
+    // Technical details
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Extension Version:*\n${data.metadata.extension.version}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Platform:*\n${data.metadata.system.platform}`,
+        },
+      ],
+    })
+
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Browser:*\n${data.metadata.browser.language}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Screen:*\n${data.metadata.browser.screenResolution}`,
+        },
+      ],
+    })
+
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Timezone:*\n${data.metadata.system.timezone}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*URL:*\n${data.metadata.context.currentURL.substring(0, 50)}${data.metadata.context.currentURL.length > 50 ? '...' : ''}`,
+        },
+      ],
+    })
+
+    // User agent (truncated)
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User Agent:*\n\`${data.metadata.browser.userAgent.substring(0, 100)}${data.metadata.browser.userAgent.length > 100 ? '...' : ''}\``,
+      },
+    })
+
+    blocks.push({
+      type: "context",
+      elements: [
+        {
+          type: "mrkdwn",
+          text: `Request ID: ${data.requestId} | User ID: ${data.metadata.user.uid}`,
+        },
+      ],
+    })
+
+    return { blocks }
+  } else {
+    // Feedback
+    const blocks: any[] = [
+      {
+        type: "header",
+        text: {
+          type: "plain_text",
+          text: "💬 New Feedback",
+        },
+      },
+      {
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*User:* ${userDisplay}`,
+        },
+      },
+      {
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Feedback:*\n${data.message}`,
+        },
+      },
+    ]
+
+    // Add workspace info if not anonymous
+    if (!isAnonymous && data.metadata.workspace.name) {
+      blocks.push({
+        type: "section",
+        fields: [
+          {
+            type: "mrkdwn",
+            text: `*Workspace:*\n${data.metadata.workspace.name}`,
+          },
+          {
+            type: "mrkdwn",
+            text: `*Role:*\n${data.metadata.workspace.role || "N/A"}`,
+          },
+        ],
+      })
+      blocks.push({
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Workspace ID:* ${data.metadata.workspace.id || "N/A"}`,
+        },
+      })
+    }
+
+    // Technical details
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Extension Version:*\n${data.metadata.extension.version}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Platform:*\n${data.metadata.system.platform}`,
+        },
+      ],
+    })
+
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Browser:*\n${data.metadata.browser.language}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Screen:*\n${data.metadata.browser.screenResolution}`,
+        },
+      ],
+    })
+
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Timezone:*\n${data.metadata.system.timezone}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*URL:*\n${data.metadata.context.currentURL.substring(0, 50)}${data.metadata.context.currentURL.length > 50 ? '...' : ''}`,
+        },
+      ],
+    })
+
+    // User agent (truncated)
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User Agent:*\n\`${data.metadata.browser.userAgent.substring(0, 100)}${data.metadata.browser.userAgent.length > 100 ? '...' : ''}\``,
+      },
+    })
+
+    blocks.push({
+      type: "context",
+      elements: [
+        {
+          type: "mrkdwn",
+          text: `Feedback ID: ${data.feedbackId} | User ID: ${data.metadata.user.uid}`,
+        },
+      ],
+    })
+
+    return { blocks }
+  }
+}
