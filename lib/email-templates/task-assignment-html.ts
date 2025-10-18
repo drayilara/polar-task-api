@@ -131,7 +131,7 @@ export function taskAssignmentEmailHtml({
                 This is an automated notification from PolarTask.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>
@@ -261,7 +261,7 @@ export function taskCompletionEmailHtml({
                 This is an automated notification from PolarTask.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>
@@ -404,7 +404,7 @@ export function taskUpdateEmailHtml({
                 This is an automated notification from PolarTask.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>
@@ -548,7 +548,7 @@ export function taskDueSoonEmailHtml({
                 This is an automated notification from PolarTask.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>
@@ -704,7 +704,7 @@ export function taskOverdueEmailHtml({
                 This is an automated notification from PolarTask.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>

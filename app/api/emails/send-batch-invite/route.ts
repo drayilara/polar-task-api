@@ -17,13 +17,14 @@ export async function POST(request: NextRequest) {
       // Prepare batch emails
       const emails = invites.map((invite: any) => {
         const subject = `You've been invited to PolarTask${invite.workspaceName ? ` – ${invite.workspaceName}` : ''}`
-        const url = `https://mail.google.com/mail/u/#polartask?inviteId=${invite.inviteId}&workspaceId=${invite.workspaceId}`
+        const url = `https://mail.google.com/mail/u/#polartask?inviteId=${invite.inviteId}&workspaceId=${invite.workspaceId}&email=${encodeURIComponent(invite.email)}&workspaceName=${encodeURIComponent(invite.workspaceName || 'PolarTask')}`
         const html = inviteEmailHtml({
           inviterName: invite.inviterName,
           inviterEmail: invite.inviterEmail,
           workspaceName: invite.workspaceName,
           url,
           chromeStoreUrl,
+          invitedEmail: invite.email,
         })
 
         return {

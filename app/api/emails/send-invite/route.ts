@@ -8,9 +8,9 @@ export async function POST(request: NextRequest) {
       await request.json()
 
     const subject = `You've been invited to PolarTask${workspaceName ? ` – ${workspaceName}` : ''}`
-    const url = `https://mail.google.com/mail/u/#polartask?inviteId=${inviteId}&workspaceId=${workspaceId}`
+    const url = `https://mail.google.com/mail/u/#polartask?inviteId=${inviteId}&workspaceId=${workspaceId}&email=${encodeURIComponent(email)}&workspaceName=${encodeURIComponent(workspaceName || 'PolarTask')}`
     const chromeStoreUrl = process.env.CHROME_STORE_URL
-    const html = inviteEmailHtml({ inviterName, inviterEmail, workspaceName, url, chromeStoreUrl })
+    const html = inviteEmailHtml({ inviterName, inviterEmail, workspaceName, url, chromeStoreUrl, invitedEmail: email })
 
     console.log('[send-invite] Sending email to:', email)
 

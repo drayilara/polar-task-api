@@ -4,12 +4,14 @@ export function inviteEmailHtml({
     workspaceName,
     url,
     chromeStoreUrl,
+    invitedEmail,
   }: {
     inviterName?: string | null
     inviterEmail?: string | null
     workspaceName?: string | null
     url: string
     chromeStoreUrl?: string
+    invitedEmail?: string
   }) {
     const storeUrl = chromeStoreUrl || 'https://chrome.google.com/webstore'
 
@@ -46,9 +48,25 @@ export function inviteEmailHtml({
                 <strong style="font-weight: 600;">${workspaceName || 'their PolarTask workspace'}</strong>.
               </p>
 
-              <p style="margin: 0 0 32px 0; font-size: 14px; line-height: 20px; color: #475569;">
+              <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 20px; color: #475569;">
                 PolarTask brings task management directly into Gmail. Organize work with kanban boards, smart filters, and real-time team collaboration.
               </p>
+
+              ${invitedEmail ? `
+              <!-- Invited Email Notice -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #EEF2FF; border-radius: 12px; margin-bottom: 32px;">
+                <tr>
+                  <td style="padding: 16px 20px;">
+                    <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5; line-height: 16px; margin-bottom: 4px;">
+                      Invited email:
+                    </p>
+                    <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1E293B; line-height: 20px;">
+                      ${invitedEmail}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              ` : ''}
 
               <!-- Primary CTA: Install Extension -->
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 16px;">
@@ -105,7 +123,7 @@ export function inviteEmailHtml({
                 If you didn't expect this invitation, you can safely ignore this email.
               </p>
               <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
-                <a href="https://polar-task-api.vercel.app/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
               </p>
             </td>
           </tr>
