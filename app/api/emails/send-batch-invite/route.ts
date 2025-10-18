@@ -12,6 +12,8 @@ export async function POST(request: NextRequest) {
 
       console.log(`[send-batch-invite] Sending batch of ${invites.length} invites`)
 
+      const chromeStoreUrl = process.env.CHROME_STORE_URL
+
       // Prepare batch emails
       const emails = invites.map((invite: any) => {
         const subject = `You've been invited to PolarTask${invite.workspaceName ? ` – ${invite.workspaceName}` : ''}`
@@ -21,6 +23,7 @@ export async function POST(request: NextRequest) {
           inviterEmail: invite.inviterEmail,
           workspaceName: invite.workspaceName,
           url,
+          chromeStoreUrl,
         })
 
         return {

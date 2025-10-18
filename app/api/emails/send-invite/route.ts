@@ -9,7 +9,8 @@ export async function POST(request: NextRequest) {
 
     const subject = `You've been invited to PolarTask${workspaceName ? ` – ${workspaceName}` : ''}`
     const url = `https://mail.google.com/mail/u/#polartask?inviteId=${inviteId}&workspaceId=${workspaceId}`
-    const html = inviteEmailHtml({ inviterName, inviterEmail, workspaceName, url })
+    const chromeStoreUrl = process.env.CHROME_STORE_URL
+    const html = inviteEmailHtml({ inviterName, inviterEmail, workspaceName, url, chromeStoreUrl })
 
     console.log('[send-invite] Sending email to:', email)
 
