@@ -1,0 +1,30 @@
+import { Logo } from '../shared/Logo';
+
+export function Footer() {
+  return (
+    <footer className="border-t border-slate-200 bg-white mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Logo size={24} />
+            <span className="text-sm text-slate-600">© 2025 PolarTask. All rights reserved.</span>
+          </div>
+          <div className="flex items-center gap-6 text-sm">
+            <a
+              href="/privacy"
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="mailto:sodiq@polartask.cc"
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
