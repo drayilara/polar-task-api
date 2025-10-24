@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 
 export function Footer() {
@@ -10,12 +11,18 @@ export function Footer() {
             <span className="text-sm text-slate-600">© 2025 PolarTask. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6 text-sm">
-            <a
+            <Link
               href="/privacy"
               className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
             >
               Privacy Policy
-            </a>
+            </Link>
+            <Link
+              href="/changelog"
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            >
+              Changelog
+            </Link>
             <a
               href="mailto:sodiq@polartask.cc"
               className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"

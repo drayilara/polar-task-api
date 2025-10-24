@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Logo } from '../shared/Logo';
 import { PrimaryCTA } from '../shared/PrimaryCTA';
 
@@ -11,39 +12,47 @@ const navLinks = [
   { label: 'Why', href: '#founder-story' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  isLandingPage?: boolean;
+}
+
+export function Navbar({ isLandingPage = true }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = () => {
     setMobileMenuOpen(false);
   };
 
+  const logoHref = isLandingPage ? '#top' : '/';
+
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           {/* Logo */}
-          <a
-            href="#top"
-            className="inline-flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-lg"
+          <Link
+            href={logoHref}
+            className="inline-flex items-center gap-3 focus:outline-none"
           >
             <Logo size={32} />
-            <span className="font-semibold text-lg">PolarTask</span>
-          </a>
+            <span className="font-semibold text-lg text-slate-900">PolarTask</span>
+          </Link>
 
           {/* Desktop Navigation - Centered */}
-          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative text-slate-700 hover:text-indigo-600 font-medium transition-colors duration-d2 focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded px-2 py-1 group"
-              >
-                {link.label}
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-d2 origin-left" />
-              </a>
-            ))}
-          </nav>
+          {isLandingPage && (
+            <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="relative text-slate-700 hover:text-indigo-600 font-medium transition-colors duration-d2 focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded px-2 py-1 group"
+                >
+                  {link.label}
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-d2 origin-left" />
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
@@ -90,7 +99,7 @@ export function Navbar() {
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
                 <div className="inline-flex items-center gap-3">
                   <Logo size={32} />
-                  <span className="font-semibold text-lg">PolarTask</span>
+                  <span className="font-semibold text-lg text-slate-900">PolarTask</span>
                 </div>
                 <button
                   type="button"
@@ -107,16 +116,26 @@ export function Navbar() {
               {/* Navigation Links */}
               <nav className="flex-1 px-4 py-6">
                 <div className="space-y-1">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
+                  {isLandingPage ? (
+                    navLinks.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={handleNavClick}
+                        className="block px-4 py-3 text-lg font-medium text-slate-900 hover:bg-slate-50 rounded-lg transition-colors duration-d1"
+                      >
+                        {link.label}
+                      </a>
+                    ))
+                  ) : (
+                    <Link
+                      href="/"
                       onClick={handleNavClick}
                       className="block px-4 py-3 text-lg font-medium text-slate-900 hover:bg-slate-50 rounded-lg transition-colors duration-d1"
                     >
-                      {link.label}
-                    </a>
-                  ))}
+                      Home
+                    </Link>
+                  )}
                 </div>
               </nav>
 

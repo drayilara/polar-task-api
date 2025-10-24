@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Reveal } from '../shared/Reveal';
 import { PrimaryCTA } from '../shared/PrimaryCTA';
 import { ComingSoonBadge } from '../shared/ComingSoonBadge';
@@ -172,6 +173,21 @@ export function Pricing() {
               />
             </Reveal>
           </div>
+
+          {/* Changelog Teaser */}
+          <Reveal delay={250}>
+            <div className="text-center mb-8">
+              <p className="text-slate-600 text-base">
+                🚀 Curious about upcoming features?{' '}
+                <Link
+                  href="/changelog"
+                  className="text-indigo-600 hover:text-indigo-700 font-medium underline decoration-2 underline-offset-4 hover:decoration-indigo-700 transition-colors duration-d1"
+                >
+                  Track our development progress
+                </Link>
+              </p>
+            </div>
+          </Reveal>
 
           {/* Bottom CTA */}
           <Reveal delay={300}>

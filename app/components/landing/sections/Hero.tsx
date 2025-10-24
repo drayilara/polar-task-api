@@ -34,17 +34,16 @@ export function Hero() {
 
           <Reveal delay={200}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-balance">
-              Turn Gmail into your team's{' '}
+              Turn Gmail into your{' '}
               <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                workspace
+                team's task hub
               </span>
-              .
             </h1>
           </Reveal>
 
           <Reveal delay={400}>
             <p className="mt-6 text-slate-600 text-lg sm:text-xl leading-relaxed mx-auto max-w-2xl">
-              Manage tasks, projects, and follow-ups directly from your inbox — no more tab switching, no more chaos. With personalized support from the founder, Sodiq{' '}
+              Manage tasks and projects right from your inbox — no tab switching, no chaos. Built and supported personally by Sodiq{' '}
               <a
                 href="#founder-story"
                 className="inline-block align-middle mx-1 focus-visible:outline-none transition-all duration-d1"
@@ -60,7 +59,6 @@ export function Hero() {
                   />
                 </span>
               </a>
-              .
             </p>
           </Reveal>
 
