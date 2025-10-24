@@ -3,15 +3,15 @@
 import { Navbar } from './landing/sections/Navbar';
 import { Hero } from './landing/sections/Hero';
 import { VideoSection } from './landing/sections/VideoSection';
-import { SocialProof } from './landing/sections/SocialProof';
 import { FeaturesGrid } from './landing/sections/FeaturesGrid';
 import { Integrations } from './landing/sections/Integrations';
+import { Pricing } from './landing/sections/Pricing';
 import { FounderStory } from './landing/sections/FounderStory';
 import { Footer } from './landing/sections/Footer';
 import { GlobalStyles } from './landing/shared/GlobalStyles';
 
 // PolarTask Landing Page - Following DESIGN.md system
-// Features: Sticky nav, hero with mock, video section, social proof, features, integrations, footer
+// Features: Sticky nav, hero with mock, video section, features, integrations, pricing, founder story, footer
 // Design tokens: slate neutrals, indigo brand, 8pt grid, rounded-2xl cards, elevation system
 // Motion: d1-d4 timing tokens, standard easing, scroll reveal animations
 
@@ -30,9 +30,9 @@ export function LandingContent() {
       <main id="main">
         <Hero />
         <VideoSection />
-        <SocialProof />
         <FeaturesGrid />
         <Integrations />
+        <Pricing />
         <FounderStory />
       </main>
       <Footer />

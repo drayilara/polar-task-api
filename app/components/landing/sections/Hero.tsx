@@ -52,7 +52,7 @@ export function Hero() {
                 <span className="relative inline-block">
                   <span className="absolute -inset-0.5 bg-gradient-to-br from-indigo-200 to-purple-200 rounded-full opacity-75"></span>
                   <Image
-                    src="/images/founder-image.jpg"
+                    src="/images/founder-image-no-color.png"
                     alt="Sodiq - Founder"
                     width={28}
                     height={28}
@@ -70,6 +70,7 @@ export function Hero() {
                 href={process.env.NEXT_PUBLIC_CHROME_STORE_URL || 'https://chrome.google.com/webstore'}
                 label="Add to Chrome"
                 size="lg"
+                useConversionFlow={true}
               />
               <SecondaryCTA href="#video" label="Watch demo" />
             </div>
