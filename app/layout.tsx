@@ -9,8 +9,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PolarTask | Task Management for Gmail",
+  title: "PolarTask - Workspace for Gmail",
   description: "Manage your tasks directly in Gmail. Organize work with kanban boards, smart filters, and real-time team collaboration.",
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
 };
 
 export default function RootLayout({
