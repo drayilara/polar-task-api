@@ -24,10 +24,12 @@ export function Footer() {
               Changelog
             </Link>
             <a
-              href="mailto:sodiq@polartask.cc"
+              href="https://cal.com/sodiq-ayilara-vlppxg/30min"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
             >
-              Contact
+              Book a meeting
             </a>
           </div>
         </div>
