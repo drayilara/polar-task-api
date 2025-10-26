@@ -4,6 +4,7 @@ import { Navbar } from './landing/sections/Navbar';
 import { Hero } from './landing/sections/Hero';
 import { HeroImage } from './landing/sections/HeroImage';
 import { VideoSection } from './landing/sections/VideoSection';
+import { FeaturesShowcase } from './landing/sections/FeaturesShowcase';
 import { FeaturesGrid } from './landing/sections/FeaturesGrid';
 import { Integrations } from './landing/sections/Integrations';
 import { Pricing } from './landing/sections/Pricing';
@@ -32,6 +33,7 @@ export function LandingContent() {
         <Hero />
         <HeroImage />
         <VideoSection />
+        <FeaturesShowcase />
         <FeaturesGrid />
         <Integrations />
         <Pricing />
