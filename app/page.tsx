@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { LandingContent } from './components/LandingContent';
 
 export const metadata: Metadata = {
-  title: 'PolarTask - Workspace for Gmail',
-  description: 'Stay organized inside Gmail. Capture tasks from any email, triage faster, and keep your day moving with PolarTask.',
+  title: "PolarTask - Your team's task hub right in Gmail",
+  description: 'Manage tasks and projects right from your inbox — no tab switching, no chaos',
 };
 
 export default function Home() {
