@@ -70,7 +70,7 @@ export function FeaturesGrid() {
                 <div className="group relative rounded-2xl border border-slate-200 bg-white shadow-elev-1 p-8 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] hover:-translate-y-2 hover:scale-[1.02] transition-all duration-[220ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] overflow-hidden">
                   {/* Shimmer overlay */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-[800ms] ease-out pointer-events-none">
-                    <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
+                    <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-indigo-200/30 to-transparent skew-x-12" />
                   </div>
 
                   <div className="flex items-start justify-between mb-4 relative z-10">
