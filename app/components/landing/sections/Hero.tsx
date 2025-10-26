@@ -9,7 +9,14 @@ import { DriveIcon } from '../../icons/drive';
 export function Hero() {
   return (
     <section id="top" className="relative min-h-[90vh] flex items-center overflow-hidden bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+      {/* Animated gradient mesh background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-indigo-400/30 via-purple-400/20 to-transparent rounded-full blur-3xl animate-gradient-shift-1" />
+        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-violet-400/30 via-indigo-400/20 to-transparent rounded-full blur-3xl animate-gradient-shift-2" />
+        <div className="absolute bottom-0 left-1/3 w-[550px] h-[550px] bg-gradient-to-tr from-purple-400/30 via-violet-400/20 to-transparent rounded-full blur-3xl animate-gradient-shift-3" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Integration icons above headline */}
           <Reveal delay={0}>

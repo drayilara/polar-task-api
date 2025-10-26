@@ -10,6 +10,7 @@ const navLinks = [
   { label: 'Demo', href: '#video' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Why', href: '#founder-story' },
+  { label: 'Changelog', href: '/changelog' },
 ];
 
 interface NavbarProps {
@@ -39,20 +40,25 @@ export function Navbar({ isLandingPage = true }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation - Centered */}
-          {isLandingPage && (
-            <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-              {navLinks.map((link) => (
-                <a
+          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            {navLinks.map((link) => {
+              // For non-landing pages, prefix anchor links with '/' to go to landing page
+              const href = !isLandingPage && link.href.startsWith('#')
+                ? `/${link.href}`
+                : link.href;
+
+              return (
+                <Link
                   key={link.href}
-                  href={link.href}
-                  className="relative text-slate-700 hover:text-indigo-600 font-medium transition-colors duration-d2 focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded px-2 py-1 group"
+                  href={href}
+                  className="relative text-slate-700 hover:text-indigo-600 font-medium transition-colors duration-d2 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded px-2 py-1 group"
                 >
                   {link.label}
                   <span className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-d2 origin-left" />
-                </a>
-              ))}
-            </nav>
-          )}
+                </Link>
+              );
+            })}
+          </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
@@ -116,26 +122,23 @@ export function Navbar({ isLandingPage = true }: NavbarProps) {
               {/* Navigation Links */}
               <nav className="flex-1 px-4 py-6">
                 <div className="space-y-1">
-                  {isLandingPage ? (
-                    navLinks.map((link) => (
-                      <a
+                  {navLinks.map((link) => {
+                    // For non-landing pages, prefix anchor links with '/' to go to landing page
+                    const href = !isLandingPage && link.href.startsWith('#')
+                      ? `/${link.href}`
+                      : link.href;
+
+                    return (
+                      <Link
                         key={link.href}
-                        href={link.href}
+                        href={href}
                         onClick={handleNavClick}
-                        className="block px-4 py-3 text-lg font-medium text-slate-900 hover:bg-slate-50 rounded-lg transition-colors duration-d1"
+                        className="block px-4 py-3 text-lg font-medium text-slate-900 hover:bg-slate-50 rounded-lg transition-colors duration-d1 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                       >
                         {link.label}
-                      </a>
-                    ))
-                  ) : (
-                    <Link
-                      href="/"
-                      onClick={handleNavClick}
-                      className="block px-4 py-3 text-lg font-medium text-slate-900 hover:bg-slate-50 rounded-lg transition-colors duration-d1"
-                    >
-                      Home
-                    </Link>
-                  )}
+                      </Link>
+                    );
+                  })}
                 </div>
               </nav>
 

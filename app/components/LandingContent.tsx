@@ -2,6 +2,7 @@
 
 import { Navbar } from './landing/sections/Navbar';
 import { Hero } from './landing/sections/Hero';
+import { HeroImage } from './landing/sections/HeroImage';
 import { VideoSection } from './landing/sections/VideoSection';
 import { FeaturesGrid } from './landing/sections/FeaturesGrid';
 import { Integrations } from './landing/sections/Integrations';
@@ -29,6 +30,7 @@ export function LandingContent() {
       <Navbar />
       <main id="main">
         <Hero />
+        <HeroImage />
         <VideoSection />
         <FeaturesGrid />
         <Integrations />
