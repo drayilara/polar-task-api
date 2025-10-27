@@ -1,8 +1,18 @@
 import resend from '@/lib/resend-client';
   import { NextRequest, NextResponse } from 'next/server'
   import { taskCompletionEmailHtml } from '@/lib/email-templates/task-assignment-html'
+  import { verifyAuthToken } from '@/lib/auth-middleware'
 
   export async function POST(request: NextRequest) {
+    // Verify authentication
+    const authResult = await verifyAuthToken(request)
+    if (!authResult.authenticated) {
+      console.error('[send-task-completion] Unauthorized:', authResult.error)
+      return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
+    }
+
+    console.log('[send-task-completion] Authenticated user:', authResult.uid)
+
     try {
       const {
         recipientEmail,
