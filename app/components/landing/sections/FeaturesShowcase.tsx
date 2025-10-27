@@ -31,9 +31,9 @@ const features = [
 
 export function FeaturesShowcase() {
   return (
-    <section className="py-16 lg:py-24">
+    <section className="py-12 md:py-16 lg:py-24">
       <Reveal>
-        <div className="text-center mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 md:mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
             Powerful features, right in your inbox
           </h2>
@@ -43,7 +43,7 @@ export function FeaturesShowcase() {
         </div>
       </Reveal>
 
-      <div className="space-y-32 lg:space-y-48">
+      <div className="space-y-16 md:space-y-24 lg:space-y-32">
         {features.map((feature, idx) => {
           // Alternate left/right, but force collaboration (idx 2) to right
           let contentPosition = idx % 2 === 0 ? 'left' : 'right';
@@ -51,17 +51,17 @@ export function FeaturesShowcase() {
 
           return (
             <Reveal key={feature.title} delay={idx * 100}>
-              <div className="relative min-h-[600px] flex items-center justify-center px-4 sm:px-6 lg:px-8">
+              <div className="relative lg:min-h-[600px] flex flex-col lg:flex-row items-center justify-center px-4 sm:px-6 lg:px-8">
                 {feature.hasRealImage && feature.image ? (
                   <>
-                    {/* Gradient Glow Background - behind everything */}
-                    <div className="absolute inset-0 flex items-center justify-center">
+                    {/* Gradient Glow Background - hidden on mobile for cleaner look */}
+                    <div className="absolute inset-0 hidden lg:flex items-center justify-center">
                       <div className="w-[75%] h-[80%] bg-gradient-to-br from-indigo-500/20 via-violet-500/20 to-indigo-600/20 rounded-2xl blur-3xl opacity-60" />
                     </div>
 
                     {/* Main Image Container - centered, large */}
-                    <div className="relative w-full max-w-6xl group">
-                      <div className="relative rounded-2xl border border-slate-200 bg-white shadow-[0_20px_40px_rgba(0,0,0,0.12)] overflow-hidden p-6 group-hover:shadow-[0_24px_48px_rgba(79,70,229,0.2)] group-hover:-translate-y-1 transition-all duration-[220ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                    <div className="relative w-full max-w-5xl lg:max-w-6xl group">
+                      <div className="relative rounded-xl md:rounded-2xl border border-slate-200 bg-white shadow-[0_12px_30px_rgba(0,0,0,0.1)] md:shadow-[0_20px_40px_rgba(0,0,0,0.12)] overflow-hidden p-3 sm:p-4 md:p-6 group-hover:shadow-[0_24px_48px_rgba(79,70,229,0.2)] group-hover:-translate-y-1 transition-all duration-[220ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]">
                         <Image
                           src={feature.image}
                           alt={feature.imageAlt}
@@ -72,7 +72,7 @@ export function FeaturesShowcase() {
                         />
                       </div>
 
-                      {/* Floating Content Card */}
+                      {/* Floating Content Card - Desktop only */}
                       <div
                         className={`absolute top-8 ${
                           contentPosition === 'left' ? 'left-8' : 'right-8'
@@ -89,13 +89,13 @@ export function FeaturesShowcase() {
                       </div>
                     </div>
 
-                    {/* Mobile Content - below image */}
-                    <div className="lg:hidden absolute bottom-0 left-0 right-0 px-4 pb-8">
+                    {/* Mobile Content - natural flow below image */}
+                    <div className="lg:hidden w-full mt-6 px-4">
                       <div className="backdrop-blur-xl bg-white/95 rounded-2xl border border-slate-200/50 shadow-[0_8px_24px_rgba(0,0,0,0.12)] p-6 max-w-lg mx-auto">
                         <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-3">
                           {feature.title}
                         </h3>
-                        <p className="text-slate-600 text-sm leading-relaxed">
+                        <p className="text-slate-600 text-sm leading-relaxed mb-4">
                           {feature.description}
                         </p>
                       </div>
@@ -103,8 +103,8 @@ export function FeaturesShowcase() {
                   </>
                 ) : (
                   // Placeholder for features without images yet
-                  <div className="relative w-full max-w-6xl">
-                    <div className="relative rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-[0_20px_40px_rgba(0,0,0,0.12)] aspect-[16/10] flex items-center justify-center">
+                  <div className="relative w-full max-w-5xl lg:max-w-6xl">
+                    <div className="relative rounded-xl md:rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-[0_20px_40px_rgba(0,0,0,0.12)] aspect-[16/10] flex items-center justify-center">
                       <div className="text-center">
                         <div className="text-white/80 text-xl font-medium mb-2">
                           Presentation Coming Soon
@@ -117,8 +117,8 @@ export function FeaturesShowcase() {
                   </div>
                 )}
 
-                {/* CTA Button - centered below each feature */}
-                <div className="absolute bottom-[-80px] left-0 right-0 flex justify-center px-4">
+                {/* CTA Button - natural flow on mobile, positioned on desktop */}
+                <div className="relative lg:absolute lg:bottom-[-80px] left-0 right-0 flex justify-center px-4 mt-6 lg:mt-0">
                   <PrimaryCTA
                     href={feature.primaryCta.href}
                     label={feature.primaryCta.text}
