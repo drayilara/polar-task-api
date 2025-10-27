@@ -24,6 +24,12 @@ export function Footer() {
             >
               Changelog
             </Link>
+            <a
+              href="mailto:sodiq@polartask.cc"
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            >
+              Contact
+            </a>
             <button
               data-cal-link="sodiq-ayilara-vlppxg/30min"
               data-cal-config='{"layout":"month_view"}'
