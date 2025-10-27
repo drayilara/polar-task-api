@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Reveal } from '../shared/Reveal';
 import { PrimaryCTA } from '../shared/PrimaryCTA';
 import { CornerDecoration } from '../shared/CornerDecoration';
+import { CalModal } from '../shared/CalModal';
 
 export function FounderStory() {
   return (
@@ -68,17 +69,16 @@ export function FounderStory() {
                     size="md"
                     useConversionFlow={true}
                   />
-                  <a
-                    href="https://cal.com/sodiq-ayilara-vlppxg/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-500 transition-colors duration-d1 py-2"
+                  <button
+                    data-cal-link="sodiq-ayilara-vlppxg/30min"
+                    data-cal-config='{"layout":"month_view"}'
+                    className="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-500 transition-colors duration-d1 py-2 cursor-pointer"
                   >
                     <span>Book a quick chat with me</span>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -105,6 +105,9 @@ export function FounderStory() {
           </div>
         </Reveal>
       </div>
+
+      {/* Cal.com Modal Integration */}
+      <CalModal />
     </section>
   );
 }

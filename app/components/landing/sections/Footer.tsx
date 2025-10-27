@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '../shared/Logo';
+import { CalModal } from '../shared/CalModal';
 
 export function Footer() {
   return (
@@ -23,17 +24,19 @@ export function Footer() {
             >
               Changelog
             </Link>
-            <a
-              href="https://cal.com/sodiq-ayilara-vlppxg/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            <button
+              data-cal-link="sodiq-ayilara-vlppxg/30min"
+              data-cal-config='{"layout":"month_view"}'
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1 cursor-pointer"
             >
               Book a meeting
-            </a>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Cal.com Modal Integration */}
+      <CalModal />
     </footer>
   );
 }
