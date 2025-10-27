@@ -1,18 +1,8 @@
 import resend from '@/lib/resend-client';
 import { NextRequest, NextResponse } from 'next/server'
 import { inviteEmailHtml } from '@/lib/email-templates/invite-html'
-import { verifyAuthToken } from '@/lib/auth-middleware'
 
 export async function POST(request: NextRequest) {
-    // Verify authentication
-    const authResult = await verifyAuthToken(request)
-    if (!authResult.authenticated) {
-      console.error('[send-batch-invite] Unauthorized:', authResult.error)
-      return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
-    }
-
-    console.log('[send-batch-invite] Authenticated user:', authResult.uid)
-
     try {
       const { invites } = await request.json()
 
