@@ -30,6 +30,14 @@ export function Footer() {
             >
               Contact
             </a>
+            <a
+              href="https://join.slack.com/t/polartask/shared_invite/zt-3e498gavq-mtZxqX09~nviSw5X_MBWIw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-600 hover:text-indigo-600 hover:underline transition-colors duration-d1"
+            >
+              Join Slack
+            </a>
             <button
               data-cal-link="sodiq-ayilara-vlppxg/30min"
               data-cal-config='{"layout":"month_view"}'
