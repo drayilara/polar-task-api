@@ -1,6 +1,7 @@
 import resend from '@/lib/resend-client';
 import { NextRequest, NextResponse } from 'next/server'
 import { inviteEmailHtml } from '@/lib/email-templates/invite-html'
+import { notifyErrorToSlack } from '@/lib/slack'
 
 export async function POST(request: NextRequest) {
     try {
@@ -39,6 +40,12 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         console.error('[send-batch-invite] Resend error:', error)
+        await notifyErrorToSlack({
+          endpoint: '/api/emails/send-batch-invite',
+          error,
+          requestBody: { inviteCount: invites.length },
+          statusCode: 400
+        })
         return NextResponse.json({ ok: false, error: error.message }, { status: 400 })
       }
 
@@ -50,6 +57,11 @@ export async function POST(request: NextRequest) {
       })
     } catch (error: any) {
       console.error('[send-batch-invite] Error:', error?.message || error)
+      await notifyErrorToSlack({
+        endpoint: '/api/emails/send-batch-invite',
+        error,
+        statusCode: 500
+      })
       return NextResponse.json(
         { ok: false, error: error?.message || 'Failed to send batch' },
         { status: 500 }

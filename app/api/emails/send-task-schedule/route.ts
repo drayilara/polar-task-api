@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import resend from '@/lib/resend-client'
 import { taskDueSoonEmailHtml, taskOverdueEmailHtml } from '@/lib/email-templates/task-assignment-html'
+import { notifyErrorToSlack } from '@/lib/slack'
 
 export async function POST(request: NextRequest) {
   try {
@@ -55,6 +56,12 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('[send-task-schedule] Resend error:', error)
+      await notifyErrorToSlack({
+        endpoint: '/api/emails/send-task-schedule',
+        error,
+        requestBody: { type, recipientEmail, taskTitle },
+        statusCode: 400
+      })
       return NextResponse.json({ ok: false, error: error.message }, { status: 400 })
     }
 
@@ -62,6 +69,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, emailId: data?.id ?? null })
   } catch (error: any) {
     console.error('[send-task-schedule] Error:', error?.message || error)
+    await notifyErrorToSlack({
+      endpoint: '/api/emails/send-task-schedule',
+      error,
+      statusCode: 500
+    })
     return NextResponse.json(
       { ok: false, error: error?.message || 'Failed to send task schedule email' },
       { status: 500 }

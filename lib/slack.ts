@@ -1,4 +1,128 @@
 /**
+ * Format error notification for Slack
+ */
+export function formatErrorMessage(data: {
+  endpoint: string
+  errorMessage: string
+  errorStack?: string
+  requestBody?: any
+  statusCode?: number
+  timestamp?: string
+}): any {
+  const blocks: any[] = [
+    {
+      type: "header",
+      text: {
+        type: "plain_text",
+        text: "🚨 Email API Error",
+      },
+    },
+    {
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Endpoint:*\n\`${data.endpoint}\``,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Status Code:*\n${data.statusCode || 'N/A'}`,
+        },
+      ],
+    },
+    {
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*Error Message:*\n\`\`\`${data.errorMessage}\`\`\``,
+      },
+    },
+  ]
+
+  // Add error stack if available
+  if (data.errorStack) {
+    const truncatedStack = data.errorStack.substring(0, 500)
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*Stack Trace:*\n\`\`\`${truncatedStack}${data.errorStack.length > 500 ? '...' : ''}\`\`\``,
+      },
+    })
+  }
+
+  // Add request body if available (sanitized)
+  if (data.requestBody) {
+    const sanitized = JSON.stringify(data.requestBody, null, 2).substring(0, 300)
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*Request Body:*\n\`\`\`${sanitized}${JSON.stringify(data.requestBody).length > 300 ? '...' : ''}\`\`\``,
+      },
+    })
+  }
+
+  blocks.push({
+    type: "context",
+    elements: [
+      {
+        type: "mrkdwn",
+        text: `Timestamp: ${data.timestamp || new Date().toISOString()}`,
+      },
+    ],
+  })
+
+  return { blocks }
+}
+
+/**
+ * Send error notification to Slack support channel
+ */
+export async function notifyErrorToSlack(data: {
+  endpoint: string
+  error: any
+  requestBody?: any
+  statusCode?: number
+}): Promise<void> {
+  try {
+    const webhookUrl = process.env.SLACK_SUPPORT_URL
+
+    if (!webhookUrl) {
+      console.error('[slack] SLACK_SUPPORT_URL not configured, skipping error notification')
+      return
+    }
+
+    const errorMessage = data.error?.message || String(data.error)
+    const errorStack = data.error?.stack
+
+    const slackMessage = formatErrorMessage({
+      endpoint: data.endpoint,
+      errorMessage,
+      errorStack,
+      requestBody: data.requestBody,
+      statusCode: data.statusCode,
+      timestamp: new Date().toISOString(),
+    })
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(slackMessage),
+    })
+
+    if (!response.ok) {
+      console.error('[slack] Failed to send error notification:', response.status)
+    }
+  } catch (err) {
+    // Don't throw errors from error notification to avoid cascading failures
+    console.error('[slack] Error sending error notification:', err)
+  }
+}
+
+/**
  * Format Slack message with blocks for better readability
  */
 export function formatSlackMessage(type: "support" | "feedback", data: any): any {

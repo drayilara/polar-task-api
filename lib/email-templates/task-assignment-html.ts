@@ -1,8 +1,65 @@
+export type Priority = 'low' | 'normal' | 'high' | 'urgent'
+
 export type ChangeDetail = {
   field: string
   oldValue: string
   newValue: string
   type: "changed" | "added" | "removed"
+}
+
+// Priority configuration for email styling
+const priorityConfig: Record<Priority, { color: string; bg: string }> = {
+  low: { color: "#059669", bg: "#ECFDF5" },     // emerald-600, emerald-50
+  normal: { color: "#4F46E5", bg: "#EEF2FF" },  // indigo-600, indigo-50
+  high: { color: "#D97706", bg: "#FFFBEB" },    // amber-600, amber-50
+  urgent: { color: "#E11D48", bg: "#FFF1F2" }   // rose-600, rose-50
+}
+
+/**
+ * Safely resolves priority style configuration
+ * Maps extension priority values to API priority styles
+ * Returns 'normal' style as fallback for invalid/undefined priorities
+ */
+function resolvePriorityStyle(priority: any): { color: string; bg: string } {
+  // Normalize input
+  const normalizedPriority = priority?.toString().toLowerCase().trim()
+
+  // Map extension priority values to API priority values
+  const priorityMap: Record<string, Priority> = {
+    'standard': 'normal',   // Extension -> API mapping
+    'priority': 'high',     // Extension -> API mapping
+    'urgent': 'urgent',     // Direct match
+    'low': 'low',           // Direct match
+    'normal': 'normal',     // Direct match
+    'high': 'high'          // Direct match
+  }
+
+  const mappedPriority = normalizedPriority ? priorityMap[normalizedPriority] : undefined
+
+  if (mappedPriority) {
+    return priorityConfig[mappedPriority]
+  }
+
+  return priorityConfig.normal // Safe fallback
+}
+
+/**
+ * Gets display label for priority value
+ * Handles both extension and API priority values
+ */
+function getPriorityLabel(priority: any): string {
+  const normalizedPriority = priority?.toString().toLowerCase().trim()
+
+  const labelMap: Record<string, string> = {
+    'standard': 'Standard',
+    'priority': 'Priority',
+    'urgent': 'Urgent',
+    'low': 'Low',
+    'normal': 'Normal',
+    'high': 'High'
+  }
+
+  return labelMap[normalizedPriority || ''] || 'Normal'
 }
 
 export function taskAssignmentEmailHtml({
@@ -26,15 +83,8 @@ export function taskAssignmentEmailHtml({
   const headerTitle = isAssigned ? "You've been assigned to a task" : "You've been removed from a task"
   const accentBg = isAssigned ? "#EEF2FF" : "#FFF1F2" // indigo-50 : rose-50
 
-  const priorityConfig: Record<string, { color: string; bg: string }> = {
-    low: { color: "#059669", bg: "#ECFDF5" },     // emerald-600, emerald-50
-    normal: { color: "#4F46E5", bg: "#EEF2FF" },  // indigo-600, indigo-50
-    high: { color: "#D97706", bg: "#FFFBEB" },    // amber-600, amber-50
-    urgent: { color: "#E11D48", bg: "#FFF1F2" }   // rose-600, rose-50
-  }
-
-  const priorityStyle = priority ? priorityConfig[priority.toLowerCase()] : priorityConfig.normal
-  const priorityLabel = priority ? priority.charAt(0).toUpperCase() + priority.slice(1) : "Normal"
+  const priorityStyle = resolvePriorityStyle(priority)
+  const priorityLabel = getPriorityLabel(priority)
 
   return `
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -167,15 +217,8 @@ export function taskCompletionEmailHtml({
     ? `<strong style="font-weight: 600;">${completerName}</strong> completed a task you created.`
     : `<strong style="font-weight: 600;">${completerName}</strong> completed a task you're assigned to.`
 
-  const priorityConfig: Record<string, { color: string; bg: string }> = {
-    low: { color: "#059669", bg: "#ECFDF5" },     // emerald-600, emerald-50
-    normal: { color: "#4F46E5", bg: "#EEF2FF" },  // indigo-600, indigo-50
-    high: { color: "#D97706", bg: "#FFFBEB" },    // amber-600, amber-50
-    urgent: { color: "#E11D48", bg: "#FFF1F2" }   // rose-600, rose-50
-  }
-
-  const priorityStyle = priority ? priorityConfig[priority.toLowerCase()] : priorityConfig.normal
-  const priorityLabel = priority ? priority.charAt(0).toUpperCase() + priority.slice(1) : "Normal"
+  const priorityStyle = resolvePriorityStyle(priority)
+  const priorityLabel = getPriorityLabel(priority)
 
   return `
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -432,15 +475,8 @@ export function taskDueSoonEmailHtml({
   const headerColor = "#D97706" // amber-600
   const headerTitle = "Task due soon"
 
-  const priorityConfig: Record<string, { color: string; bg: string }> = {
-    low: { color: "#059669", bg: "#ECFDF5" },     // emerald-600, emerald-50
-    normal: { color: "#4F46E5", bg: "#EEF2FF" },  // indigo-600, indigo-50
-    high: { color: "#D97706", bg: "#FFFBEB" },    // amber-600, amber-50
-    urgent: { color: "#E11D48", bg: "#FFF1F2" }   // rose-600, rose-50
-  }
-
-  const priorityStyle = priority ? priorityConfig[priority.toLowerCase()] : priorityConfig.normal
-  const priorityLabel = priority ? priority.charAt(0).toUpperCase() + priority.slice(1) : "Normal"
+  const priorityStyle = resolvePriorityStyle(priority)
+  const priorityLabel = getPriorityLabel(priority)
 
   return `
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -578,15 +614,8 @@ export function taskOverdueEmailHtml({
   const headerColor = "#E11D48" // rose-600
   const headerTitle = "Task overdue"
 
-  const priorityConfig: Record<string, { color: string; bg: string }> = {
-    low: { color: "#059669", bg: "#ECFDF5" },     // emerald-600, emerald-50
-    normal: { color: "#4F46E5", bg: "#EEF2FF" },  // indigo-600, indigo-50
-    high: { color: "#D97706", bg: "#FFFBEB" },    // amber-600, amber-50
-    urgent: { color: "#E11D48", bg: "#FFF1F2" }   // rose-600, rose-50
-  }
-
-  const priorityStyle = priority ? priorityConfig[priority.toLowerCase()] : priorityConfig.normal
-  const priorityLabel = priority ? priority.charAt(0).toUpperCase() + priority.slice(1) : "Normal"
+  const priorityStyle = resolvePriorityStyle(priority)
+  const priorityLabel = getPriorityLabel(priority)
 
   return `
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
