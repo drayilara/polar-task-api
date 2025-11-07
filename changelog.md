@@ -1,4 +1,12 @@
 # Completed
+v1.1.3 - November 7 2025
+- Improved onboarding UX
+- Added in-app notifications
+- Added ability to move tasks between projects in same workspace
+- Added ability to edit Kanban column names
+- Added subtask reordering
+- Fixed simple UI clashes with Gmail interface
+- Added smart defaults when user switch to "My Tasks" view
 
 v1.1.2 - November 1 2025
 - Fixed issues with workspace invite
