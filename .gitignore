@@ -43,3 +43,8 @@ sa.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# users.csv
+users.csv
+leads.csv
+

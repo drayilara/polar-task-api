@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "start": "next start",
+    "export-leads": "node scripts/export-leads.js",
+    "export-users": "node scripts/export-users.js"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

@@ -1,5 +1,14 @@
 # Completed
-v1.1.3 - November 7 2025
+v1.1.4 - November 8 2025
+- Added ability to generate multiple columns ==> Create any workflow you like
+- Added ability to mark a column(stage) as complete ==> Determine where your workflow should terminate
+- Drag and drop columns(stages) ==> Fit your mental model and workflows
+- Improved filters dramatically ==> Find exactly what you are looking for, workspace wide.
+- Added more card colors 
+- Tightened role permissions ==> No chaos, admins cotrol worksapce/project configuration, members work on tasks.
+- Tag suggestion when creating tags ==> Prevents multiple messy tags, once a tag exists in the workspace, you can see it as you type.
+
+v1.1.3 - November 4 2025
 - Improved onboarding UX
 - Added in-app notifications
 - Added ability to move tasks between projects in same workspace
@@ -25,8 +34,7 @@ v1.0.0 - October 21 2025
 
 # Upcoming
 
-Expected: November 2025
-- Team collaboration with mentions and comments
-- Google drive integration
-- Google Calendar integration
-- Import tasks
+Expected: Soon
+- Task conversations - mentions, comments
+- Custom task attribute ==> Add whatever type of data matters to your workflow
+- Core integrations including with new Google workflows tool
