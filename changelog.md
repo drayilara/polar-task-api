@@ -1,5 +1,5 @@
 # Completed
-v1.1.4 - November 8 2025
+v1.1.4 - November 16 2025
 - Added ability to generate multiple columns ==> Create any workflow you like
 - Added ability to mark a column(stage) as complete ==> Determine where your workflow should terminate
 - Drag and drop columns(stages) ==> Fit your mental model and workflows
@@ -8,7 +8,7 @@ v1.1.4 - November 8 2025
 - Tightened role permissions ==> No chaos, admins cotrol worksapce/project configuration, members work on tasks.
 - Tag suggestion when creating tags ==> Prevents multiple messy tags, once a tag exists in the workspace, you can see it as you type.
 
-v1.1.3 - November 4 2025
+v1.1.3 - November 7 2025
 - Improved onboarding UX
 - Added in-app notifications
 - Added ability to move tasks between projects in same workspace
