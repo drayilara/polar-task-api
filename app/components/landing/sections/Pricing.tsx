@@ -21,9 +21,11 @@ interface PricingCardProps {
   features: PricingFeature[];
   highlighted?: boolean;
   badge?: string;
+  bottomText?: string;
+  featuresHeader?: string;
 }
 
-function PricingCard({ name, price, period, description, features, highlighted = false, badge }: PricingCardProps) {
+function PricingCard({ name, price, period, description, features, highlighted = false, badge, bottomText, featuresHeader }: PricingCardProps) {
   const [showModal, setShowModal] = useState(false);
 
   const handleGetStarted = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -85,6 +87,13 @@ function PricingCard({ name, price, period, description, features, highlighted =
           </button>
         </div>
 
+      {/* Features Header */}
+      {featuresHeader && (
+        <h4 className="text-slate-900 font-semibold text-base mb-4">
+          {featuresHeader}
+        </h4>
+      )}
+
       {/* Features List */}
       <div className="space-y-3">
         {features.map((feature, idx) => (
@@ -105,6 +114,13 @@ function PricingCard({ name, price, period, description, features, highlighted =
           </div>
         ))}
       </div>
+
+      {/* Bottom description text */}
+      {bottomText && (
+        <p className="mt-6 text-slate-700 text-sm leading-relaxed font-medium">
+          {bottomText}
+        </p>
+      )}
     </div>
 
     <ChromeStoreModal
@@ -118,20 +134,21 @@ function PricingCard({ name, price, period, description, features, highlighted =
 
 export function Pricing() {
   const freePlanFeatures: PricingFeature[] = [
-    { text: 'Personal workspace', available: true },
-    { text: 'Up to 2 projects', available: true },
-    { text: 'Gmail task capture', available: true },
-    { text: 'Basic Drive & Calendar integration', available: true },
-    { text: 'AI assistant (limited use)', available: false },
-    { text: 'Manual task import', available: false },
+    { text: '1 workspace', available: true },
+    { text: '1 project', available: true },
+    { text: 'Turn emails into tasks', available: true },
+    { text: 'Add notes & descriptions', available: true },
+    { text: 'Basic Drive link attachment', available: true },
+    { text: 'AI assistant (light usage)', available: true },
   ];
 
   const teamPlanFeatures: PricingFeature[] = [
-    { text: 'Unlimited projects & workspaces', available: true },
-    { text: 'Team collaboration (mentions & comments)', available: false },
-    { text: 'Advanced Drive & Calendar integration', available: false },
-    { text: 'AI automation & smart task suggestions', available: false },
-    { text: 'File uploads & expanded storage', available: false },
+    { text: 'Unlimited projects per workspace', available: true },
+    { text: 'Team comments + @mentions', available: true },
+    { text: 'Built-in client follow-ups & task context', available: true },
+    { text: 'Advanced Drive integration (insert files, browse folders)', available: true },
+    { text: 'Calendar sync & scheduling', available: true },
+    { text: 'File uploads + expanded storage', available: true },
     { text: 'Priority support', available: true },
   ];
 
@@ -145,8 +162,8 @@ export function Pricing() {
               Simple, transparent pricing
             </h2>
             <p className="text-slate-600 text-lg max-w-3xl mx-auto">
-              PolarTask is free for individuals. Teams unlock advanced features for just{' '}
-              <span className="font-semibold text-indigo-600">$5 per user/month</span>.
+              PolarTask is free for individuals. Teams unlock unlimited projects and advanced features for{' '}
+              <span className="font-semibold text-indigo-600">$9 per seat/month</span> (billed per workspace).
             </p>
           </div>
 
@@ -156,20 +173,24 @@ export function Pricing() {
               <PricingCard
                 name="Free"
                 price="$0"
-                description="Perfect for individual users"
+                description="For solos who live inside Gmail and want to stay organised without extra tools."
                 features={freePlanFeatures}
+                featuresHeader="Includes:"
+                bottomText="Perfect for freelancers, consultants, and anyone keeping track of client emails on their own."
               />
             </Reveal>
 
             <Reveal delay={200}>
               <PricingCard
                 name="Team"
-                price="$5"
-                period="/user/month"
-                description="For teams who need collaboration"
+                price="$9"
+                period="/seat/month (per workspace)"
+                description="For small creative and service teams who manage client work through Gmail."
                 features={teamPlanFeatures}
+                featuresHeader="Everything in Free, plus:"
                 highlighted={true}
                 badge="Most popular"
+                bottomText="Designed for 2–6 person teams who need a shared source of truth inside Gmail. Billed per workspace."
               />
             </Reveal>
           </div>

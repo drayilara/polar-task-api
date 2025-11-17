@@ -4,7 +4,7 @@ import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, Fi
 const features = [
   {
     title: 'Capture tasks instantly',
-    desc: 'Turn emails into tasks with one click. Keep sender, subject, and thread context attached automatically.',
+    desc: 'Turn client emails into tasks with one click. Keep sender, subject, and full thread context attached automatically.',
     icon: <CaptureIcon />,
     comingSoon: false,
   },
@@ -22,7 +22,7 @@ const features = [
   },
   {
     title: 'Workspaces & Projects',
-    desc: 'Group work by team or client. Projects roll up into workspaces so focus scales with your company.',
+    desc: 'Group work by client or project type. Organize client deliverables and internal work in separate spaces that scale with your team.',
     icon: <WorkspaceIcon />,
     comingSoon: false,
   },
@@ -30,25 +30,25 @@ const features = [
     title: 'AI-powered assistance',
     desc: 'Get smart suggestions for task breakdowns, priority recommendations, and automated scheduling. Let AI handle the busywork.',
     icon: <AICopilotIcon />,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Attach files seamlessly',
-    desc: 'Drop files, images, and documents directly into tasks. Keep all your work context in one place, right in Gmail.',
+    desc: 'Drop client files, mockups, and deliverables directly into tasks. Keep all your work context in one place, right in Gmail.',
     icon: <FileUploadIcon />,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Capture from anywhere',
-    desc: 'Turn Slack messages, docs, and other tools into tasks instantly. Connect your workflow islands into one unified system.',
+    desc: 'Turn Slack messages, docs, and other tools into tasks instantly. Connect all your client communication channels into one unified system.',
     icon: <IntegrationsIcon />,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Import your tasks',
-    desc: 'Migrate from Asana, Trello, Todoist, or CSV. Bring your existing work into PolarTask without starting from scratch.',
+    desc: 'Migrate from Asana, Trello, Todoist, or CSV. Bring your existing client work into PolarTask without starting from scratch.',
     icon: <TaskImportIcon />,
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 
@@ -58,10 +58,10 @@ export function FeaturesGrid() {
       <Reveal>
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-center mb-4">
-            Everything you need to stay on top of work
+            Everything you need to manage client projects in Gmail
           </h2>
           <p className="text-slate-600 text-center max-w-2xl mx-auto mb-12">
-            Powerful features designed for modern teams who live in their inbox
+            Built for creative and service teams who manage client work through email
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">

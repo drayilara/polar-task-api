@@ -42,22 +42,26 @@ export function FounderStory() {
 
                 <div className="text-slate-600 text-lg leading-[1.8] space-y-4">
                   <p>
-                    Last year, I was juggling three tools just to stay organized — Notion for docs, Asana for tasks, and Gmail for everything else.
+                    Last year, I was running a small service team and watching the same mess unfold every day:
+                    <strong className="text-slate-900"> client emails everywhere, follow-ups slipping through the cracks, tasks trapped inside long threads,</strong> and our "project tools" sitting untouched because nobody had the time to maintain them.
                   </p>
                   <p>
-                    Switching tabs, losing context, and missing updates became part of the job.
+                    We tried the usual stack — fancy dashboards, separate task apps, endless integrations — but it all slowed us down. Context switching killed our focus, and every new tool became one more thing to babysit.
                   </p>
                   <p>
-                    Most "team" tools only made it worse — endless dashboards, bloated integrations, and <strong className="text-slate-900">$25 per seat</strong> just to assign a task.
+                    Meanwhile, <strong className="text-slate-900">the real work was happening where every client conversation started: Gmail.</strong>
                   </p>
                   <p>
-                    I wanted something simpler. Something that <strong className="text-slate-900">lived where my team already worked: inside Gmail.</strong>
+                    So I built PolarTask — a lightweight way for small creative and service teams to turn client emails into organised work, without ever leaving the inbox.
                   </p>
                   <p>
-                    So I built PolarTask — a <strong className="text-slate-900">lightweight way for small teams to manage projects without leaving their inbox.</strong> It keeps us aligned, fast, and focused — no extra tabs, no mental clutter.
+                    <strong className="text-slate-900">No extra tabs. No bloated workflows. No $25 per seat.</strong>
                   </p>
                   <p>
-                    If that sounds familiar, I'd love for you to try it.
+                    Just clarity, follow-ups, and shared project structure inside the place you already live.
+                  </p>
+                  <p>
+                    If your team spends half its life inside Gmail trying to make sense of client work, this will feel like a breath of fresh air.
                   </p>
                 </div>
 
