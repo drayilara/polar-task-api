@@ -1,5 +1,5 @@
 import { Reveal } from '../shared/Reveal';
-import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon, TaskImportIcon } from '../icons/feature-icons';
+import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon, TaskImportIcon, SharedInboxIcon } from '../icons/feature-icons';
 
 const features = [
   {
@@ -19,6 +19,12 @@ const features = [
     desc: 'Assign owners, add comments and links, and keep everyone on the same page without leaving the inbox.',
     icon: <CollabIcon />,
     comingSoon: false,
+  },
+  {
+    title: 'Shared inbox',
+    desc: 'Manage team emails together. Share inboxes across your team to collaborate on client communications and never miss an important message.',
+    icon: <SharedInboxIcon />,
+    comingSoon: true,
   },
   {
     title: 'Workspaces & Projects',
