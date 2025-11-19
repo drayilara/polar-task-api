@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
       await notifyErrorToSlack({
         endpoint: '/api/emails/send-mention-notification',
         error,
-        requestBody: { recipientEmail, taskTitle, mentionerName },
+        requestBody: { recipientEmail, taskTitle, commenterName },
         statusCode: 400
       })
       return NextResponse.json({ ok: false, error: error.message }, { status: 400 })
