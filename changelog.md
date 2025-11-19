@@ -35,6 +35,9 @@ v1.0.0 - October 21 2025
 # Upcoming
 
 Expected: Soon
-- Task conversations - mentions, comments
-- Custom task attribute ==> Add whatever type of data matters to your workflow
-- Core integrations including with new Google workflows tool
+- Task conversations ==> Mentions and comments so your team stops losing context in scattered emails and chats.
+- Custom task attributes ==> Add the exact data your workflow actually needs (phone numbers, deal value, deal stage etc).
+- Saved views ==> Create reusable filter groups for yourself so you can always view what matters to you instantly.
+- Improvement of Filter UX and more filtering options.
+- Drive integration
+- File attachments, including attaching files to comments ==> attach external context to your tasks(images, documents etc).
