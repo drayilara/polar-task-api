@@ -185,12 +185,12 @@ export function Pricing() {
                 name="Team"
                 price="$9"
                 period="/seat/month (per workspace)"
-                description="For small creative and service teams who manage client work through Gmail."
+                description="For small creative and service teams who manage work through Gmail."
                 features={teamPlanFeatures}
                 featuresHeader="Everything in Free, plus:"
                 highlighted={true}
                 badge="Most popular"
-                bottomText="Designed for 2–6 person teams who need a shared source of truth inside Gmail. Billed per workspace."
+                bottomText="Designed for small teams who need a shared source of truth inside Gmail. Billed per workspace."
               />
             </Reveal>
           </div>
