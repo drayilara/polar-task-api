@@ -1,4 +1,9 @@
 # Completed
+v1.1.5 - November 19 2025
+- Task conversations ==> Mentions and comments so your team stops losing context in scattered emails and chats.
+- Saved views ==> Create reusable filter groups for yourself so you can always view what matters to you instantly.
+- Improvement of Filter UX and more filtering options.
+
 v1.1.4 - November 16 2025
 - Added ability to generate multiple columns ==> Create any workflow you like
 - Added ability to mark a column(stage) as complete ==> Determine where your workflow should terminate
@@ -35,9 +40,8 @@ v1.0.0 - October 21 2025
 # Upcoming
 
 Expected: Soon
-- Task conversations ==> Mentions and comments so your team stops losing context in scattered emails and chats.
-- Custom task attributes ==> Add the exact data your workflow actually needs (phone numbers, deal value, deal stage etc).
-- Saved views ==> Create reusable filter groups for yourself so you can always view what matters to you instantly.
-- Improvement of Filter UX and more filtering options.
 - Drive integration
-- File attachments, including attaching files to comments ==> attach external context to your tasks(images, documents etc).
+- Custom task attributes ==> Add the exact data your workflow actually needs (phone numbers, deal value, deal stage etc).
+- Workspace view ==> See all your tasks in one place, get all the tools you need to drill down into your orgnanisations work.
+- Switch between Kanban and list view
+- File attachments, including attaching files to comments and notes ==> attach external context to your tasks(images, documents etc).
