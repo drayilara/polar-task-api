@@ -85,6 +85,12 @@ function PricingCard({ name, price, period, description, features, highlighted =
           >
             Get started
           </button>
+          {highlighted && (
+            <>
+              <p className="mt-2 text-center text-sm text-slate-500">No credit card required</p>
+              <p className="mt-1 text-center text-xs text-slate-400">*Billed per workspace</p>
+            </>
+          )}
         </div>
 
       {/* Features Header */}
@@ -133,22 +139,18 @@ function PricingCard({ name, price, period, description, features, highlighted =
 }
 
 export function Pricing() {
-  const freePlanFeatures: PricingFeature[] = [
-    { text: '1 workspace', available: true },
-    { text: '1 project', available: true },
+  const plusPlanFeatures: PricingFeature[] = [
+    { text: 'Unlimited projects', available: true },
     { text: 'Turn emails into tasks', available: true },
+    { text: 'Task assignment', available: true },
+    { text: 'Reminders via email and in-app', available: true },
     { text: 'Add notes & descriptions', available: true },
-    { text: 'Basic Drive link attachment', available: true },
-    { text: 'AI assistant (light usage)', available: true },
-  ];
-
-  const teamPlanFeatures: PricingFeature[] = [
-    { text: 'Unlimited projects per workspace', available: true },
     { text: 'Team comments + @mentions', available: true },
     { text: 'Built-in client follow-ups & task context', available: true },
     { text: 'Advanced Drive integration (insert files, browse folders)', available: true },
     { text: 'Calendar sync & scheduling', available: true },
     { text: 'File uploads + expanded storage', available: true },
+    { text: 'AI assistant', available: true },
     { text: 'Priority support', available: true },
   ];
 
@@ -162,35 +164,24 @@ export function Pricing() {
               Simple, transparent pricing
             </h2>
             <p className="text-slate-600 text-lg max-w-3xl mx-auto">
-              PolarTask is free for individuals. Teams unlock unlimited projects and advanced features for{' '}
-              <span className="font-semibold text-indigo-600">$9 per seat/month</span> (billed per workspace).
+              Get full access to PolarTask for{' '}
+              <span className="font-semibold text-indigo-600">$9 per seat/month</span>.{' '}
+              Start with a 7-day free trial — no credit card required.
             </p>
           </div>
 
-          {/* Pricing Cards */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+          {/* Pricing Card - Full width single card */}
+          <div className="max-w-3xl mx-auto mb-12">
             <Reveal delay={100}>
               <PricingCard
-                name="Free"
-                price="$0"
-                description="For solos who live inside Gmail and want to stay organised without extra tools."
-                features={freePlanFeatures}
-                featuresHeader="Includes:"
-                bottomText="Perfect for freelancers, consultants, and anyone keeping track of client emails on their own."
-              />
-            </Reveal>
-
-            <Reveal delay={200}>
-              <PricingCard
-                name="Team"
+                name="Plus"
                 price="$9"
-                period="/seat/month (per workspace)"
-                description="For small creative and service teams who manage work through Gmail."
-                features={teamPlanFeatures}
-                featuresHeader="Everything in Free, plus:"
+                period="/seat/month"
+                description="Everything you need to manage work through Gmail."
+                features={plusPlanFeatures}
+                featuresHeader="Everything included:"
                 highlighted={true}
-                badge="Most popular"
-                bottomText="Designed for small teams who need a shared source of truth inside Gmail. Billed per workspace."
+                badge="7-day free trial"
               />
             </Reveal>
           </div>
@@ -215,7 +206,7 @@ export function Pricing() {
             <div className="text-center">
               <PrimaryCTA
                 href={process.env.NEXT_PUBLIC_CHROME_STORE_URL || 'https://chrome.google.com/webstore'}
-                label="Try PolarTask free today"
+                label="Start your free trial"
                 size="lg"
                 useConversionFlow={true}
               />

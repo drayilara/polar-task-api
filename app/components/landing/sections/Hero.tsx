@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { Reveal } from '../shared/Reveal';
 import { PrimaryCTA } from '../shared/PrimaryCTA';
 import { SecondaryCTA } from '../shared/SecondaryCTA';
@@ -52,24 +51,8 @@ export function Hero() {
             <p className="mt-6 text-slate-600 text-lg sm:text-xl leading-relaxed mx-auto max-w-2xl">
               PolarTask is a <strong className="font-semibold">lightweight email and project management tool</strong> built right into Gmail.{' '}
               <span className="italic bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                For small creative and service teams
+                For small creative and service teams.
               </span>
-              . Personalised support by the founder, Sodiq{' '}
-              <a
-                href="#founder-story"
-                className="inline-block align-middle mx-1 focus-visible:outline-none transition-all duration-d1"
-              >
-                <span className="relative inline-block">
-                  <span className="absolute -inset-0.5 bg-gradient-to-br from-indigo-200 to-purple-200 rounded-full opacity-75"></span>
-                  <Image
-                    src="/images/founder-image-no-color.png"
-                    alt="Sodiq - Founder"
-                    width={28}
-                    height={28}
-                    className="relative w-7 h-7 rounded-full object-cover"
-                  />
-                </span>
-              </a>
             </p>
           </Reveal>
 
