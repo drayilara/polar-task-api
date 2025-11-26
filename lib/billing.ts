@@ -83,7 +83,7 @@ export async function getWorkspaceSeatCount(workspaceId: string): Promise<number
  */
 export async function updateWorkspacePlan(
   workspaceId: string,
-  plan: 'trial' | 'plus' | 'free',
+  plan: 'trial' | 'plus' | 'expired',
   stripeData?: {
     customerId?: string
     subscriptionId?: string
@@ -113,7 +113,7 @@ export async function updateWorkspacePlan(
 
     // Handle stripe data
     if (stripeData === null) {
-      // Explicitly delete the stripe field when downgrading to free
+      // Explicitly delete the stripe field when trial expires
       updateData.stripe = FieldValue.delete()
       console.log('[UpdatePlan] Deleting stripe field from workspace')
     } else if (stripeData) {
@@ -136,52 +136,22 @@ export async function updateWorkspacePlan(
 }
 
 /**
- * Downgrade workspace to free plan (remove stripe data)
+ * Mark workspace trial as expired (remove stripe data)
  */
-export async function downgradeToFree(workspaceId: string): Promise<void> {
+export async function markTrialExpired(workspaceId: string): Promise<void> {
   try {
-    console.log('[DowngradeToFree] Starting downgrade for workspace:', workspaceId)
+    console.log('[MarkTrialExpired] Starting for workspace:', workspaceId)
 
     // Pass null to explicitly delete the stripe field from Firestore
-    await updateWorkspacePlan(workspaceId, 'free', null)
+    await updateWorkspacePlan(workspaceId, 'expired', null)
 
-    console.log('[DowngradeToFree] ✅ Successfully downgraded workspace to free')
+    console.log('[MarkTrialExpired] ✅ Successfully marked workspace trial as expired')
   } catch (error) {
-    console.error('[DowngradeToFree] ❌ Error downgrading workspace to free:', error)
+    console.error('[MarkTrialExpired] ❌ Error marking trial as expired:', error)
     throw error
   }
 }
 
-/**
- * Check if workspace exceeds free plan limits
- */
-export async function exceedsFreePlanLimits(workspaceId: string): Promise<{
-  exceeds: boolean
-  projectCount: number
-  memberCount: number
-}> {
-  try {
-    // Get project count
-    const projectsSnapshot = await adminDb
-      .collection(`workspaces/${workspaceId}/projects`)
-      .get()
-    const projectCount = projectsSnapshot.size
-
-    // Get member count
-    const memberCount = await getWorkspaceSeatCount(workspaceId)
-
-    const exceeds = projectCount > 1 || memberCount > 1
-
-    return {
-      exceeds,
-      projectCount,
-      memberCount
-    }
-  } catch (error) {
-    console.error('Error checking free plan limits:', error)
-    throw error
-  }
-}
 
 /**
  * Get workspace by ID
@@ -315,27 +285,26 @@ export async function getWorkspaceDetails(workspaceId: string): Promise<any> {
     }
 
     let workspaceData = workspaceSnap.data()
-    let plan = workspaceData?.plan || 'free'
+    let plan = workspaceData?.plan || 'expired'
     let trialEndsAt = workspaceData?.trialEndsAt || null
 
-    // Check if trial has expired and needs automatic downgrade
+    // Check if trial has expired and needs to be marked as expired
     if (plan === 'trial' && trialEndsAt) {
       const now = new Date()
       const trialEndDate = new Date(trialEndsAt)
 
       if (now > trialEndDate) {
-        console.log('[GetWorkspaceDetails] Trial expired, auto-downgrading to free plan')
+        console.log('[GetWorkspaceDetails] Trial expired, marking as expired')
         console.log('[GetWorkspaceDetails] Trial ended:', trialEndsAt)
         console.log('[GetWorkspaceDetails] Current time:', now.toISOString())
 
-        // Automatically downgrade to free plan
-        await updateWorkspacePlan(workspaceId, 'free', null)
+        // Mark trial as expired
+        await updateWorkspacePlan(workspaceId, 'expired', null)
 
         // Update local data to reflect the change
-        plan = 'free'
-        trialEndsAt = null
+        plan = 'expired'
 
-        console.log('[GetWorkspaceDetails] ✅ Successfully auto-downgraded expired trial to free')
+        console.log('[GetWorkspaceDetails] ✅ Successfully marked trial as expired')
       }
     }
 

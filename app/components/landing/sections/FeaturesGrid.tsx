@@ -1,5 +1,5 @@
 import { Reveal } from '../shared/Reveal';
-import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon, TaskImportIcon, SharedInboxIcon } from '../icons/feature-icons';
+import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon } from '../icons/feature-icons';
 
 const features = [
   {
@@ -19,12 +19,6 @@ const features = [
     desc: 'Assign owners, add comments and links, and keep everyone on the same page without leaving the inbox.',
     icon: <CollabIcon />,
     comingSoon: false,
-  },
-  {
-    title: 'Shared inbox',
-    desc: 'Manage team emails together. Share inboxes across your team to collaborate on client communications and never miss an important message.',
-    icon: <SharedInboxIcon />,
-    comingSoon: true,
   },
   {
     title: 'Workspaces & Projects',
@@ -48,12 +42,6 @@ const features = [
     title: 'Capture from anywhere',
     desc: 'Turn Slack messages, docs, and other tools into tasks instantly. Connect all your client communication channels into one unified system.',
     icon: <IntegrationsIcon />,
-    comingSoon: false,
-  },
-  {
-    title: 'Import your tasks',
-    desc: 'Migrate from Asana, Trello, Todoist, or CSV. Bring your existing client work into PolarTask without starting from scratch.',
-    icon: <TaskImportIcon />,
     comingSoon: false,
   },
 ];

@@ -6,7 +6,7 @@ import { useState, useEffect, Suspense } from 'react'
 interface WorkspaceData {
   id: string
   name: string
-  plan: 'trial' | 'plus' | 'free'
+  plan: 'trial' | 'plus' | 'expired'
   trialEndsAt: string | null
   stripe: {
     customerId: string
@@ -157,11 +157,11 @@ function ManageBillingContent() {
                     <span className={`font-semibold capitalize ${
                       workspace.plan === 'plus' ? 'text-indigo-600' :
                       workspace.plan === 'trial' ? 'text-yellow-600' :
-                      'text-gray-900'
+                      'text-red-600'
                     }`}>
                       {workspace.plan === 'plus' ? 'Plus' :
                        workspace.plan === 'trial' ? 'Trial' :
-                       'Free'}
+                       'Expired'}
                     </span>
                   </div>
                   {workspace.memberCount !== undefined && (
@@ -191,8 +191,8 @@ function ManageBillingContent() {
                   </div>
                   <div className="mt-4 p-4 bg-yellow-100 rounded">
                     <p className="text-sm text-yellow-800">
-                      Your trial will automatically convert to the free plan when it expires.
-                      Upgrade to Plus to keep unlimited projects and team members.
+                      Your workspace will be in read-only mode when the trial expires.
+                      Upgrade to Plus to keep full access with unlimited projects and team members.
                     </p>
                   </div>
                 </div>
@@ -222,20 +222,21 @@ function ManageBillingContent() {
                 </div>
               )}
 
-              {workspace.plan === 'free' && (
-                <div className="mb-8 p-6 bg-gray-50 border border-gray-200 rounded-lg">
-                  <h2 className="text-lg font-semibold text-gray-900 mb-4">Free Plan</h2>
+              {workspace.plan === 'expired' && (
+                <div className="mb-8 p-6 bg-red-50 border border-red-200 rounded-lg">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-4">Trial Expired</h2>
                   <div className="space-y-3">
                     <p className="text-gray-600">
-                      You're on the free plan with the following limitations:
+                      Your trial has expired. Your workspace is currently in read-only mode.
                     </p>
                     <ul className="list-disc list-inside space-y-1 text-gray-600">
-                      <li>1 project maximum</li>
-                      <li>1 team member maximum</li>
+                      <li>You can view existing tasks and projects</li>
+                      <li>Creating or editing tasks is disabled</li>
+                      <li>Inviting new members is disabled</li>
                     </ul>
-                    <div className="mt-4 p-4 bg-blue-50 rounded">
-                      <p className="text-sm text-blue-800">
-                        Upgrade to Plus for unlimited projects and team members at $9/member per month.
+                    <div className="mt-4 p-4 bg-indigo-50 rounded">
+                      <p className="text-sm text-indigo-800">
+                        Upgrade to Plus to unlock full access at $9/member per month.
                       </p>
                     </div>
                   </div>
@@ -261,7 +262,7 @@ function ManageBillingContent() {
                   </button>
                 )}
 
-                {(workspace.plan === 'trial' || workspace.plan === 'free') && (
+                {(workspace.plan === 'trial' || workspace.plan === 'expired') && (
                   <a
                     href={`/billing/upgrade?workspaceId=${workspaceId}`}
                     className="flex-1 bg-indigo-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-indigo-700 cursor-pointer transition-colors text-center"

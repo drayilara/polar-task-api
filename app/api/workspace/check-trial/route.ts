@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
     }
 
     const workspaceData = workspaceSnap.data()
-    const plan = workspaceData?.plan || 'free'
+    const plan = workspaceData?.plan || 'expired'
     const trialEndsAt = workspaceData?.trialEndsAt || null
 
     // Check if trial has expired
@@ -40,30 +40,30 @@ export async function GET(request: NextRequest) {
       const trialEndDate = new Date(trialEndsAt)
 
       if (now > trialEndDate) {
-        console.log('[CheckTrial] Trial expired, auto-downgrading to free plan')
+        console.log('[CheckTrial] Trial expired, marking as expired')
         console.log('[CheckTrial] Trial ended:', trialEndsAt)
         console.log('[CheckTrial] Current time:', now.toISOString())
 
-        // Automatically downgrade to free plan
-        await updateWorkspacePlan(workspaceId, 'free', null)
+        // Mark trial as expired
+        await updateWorkspacePlan(workspaceId, 'expired', null)
 
-        console.log('[CheckTrial] ✅ Successfully auto-downgraded expired trial to free')
+        console.log('[CheckTrial] ✅ Successfully marked trial as expired')
 
         // Send Slack notification
         await sendSlackWebhookNotification({
           eventType: 'trial.expired',
           workspaceId,
-          status: 'downgraded_to_free',
+          status: 'expired',
           metadata: {
             trialEndedAt: trialEndsAt,
-            downgradedAt: now.toISOString()
+            expiredAt: now.toISOString()
           }
         })
 
         return NextResponse.json({
           expired: true,
-          plan: 'free',
-          message: 'Trial expired and workspace downgraded to free plan'
+          plan: 'expired',
+          message: 'Trial expired - upgrade required for full access'
         })
       }
     }

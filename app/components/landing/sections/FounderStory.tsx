@@ -52,7 +52,7 @@ export function FounderStory() {
                     Meanwhile, <strong className="text-slate-900">the real work was happening where every client conversation started: Gmail.</strong>
                   </p>
                   <p>
-                    So I built PolarTask — a lightweight way for small creative and service teams to turn client emails into organised work, without ever leaving the inbox.
+                    So I built PolarTask — a lightweight way for creative and service teams to turn client emails into organised work, without ever leaving the inbox.
                   </p>
                   <p>
                     <strong className="text-slate-900">No extra tabs. No bloated workflows. No $25 per seat.</strong>

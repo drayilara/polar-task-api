@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { stripe, updateWorkspacePlan, downgradeToFree } from '@/lib/billing'
+import { stripe, updateWorkspacePlan, markTrialExpired } from '@/lib/billing'
 import { sendSlackWebhookNotification } from '@/lib/slack-notifications'
 
 // Disable body parsing for webhook signature verification
@@ -343,10 +343,10 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
       throw new Error('No workspaceId in subscription metadata')
     }
 
-    // Downgrade to free plan
-    await downgradeToFree(workspaceId)
+    // Mark subscription as expired
+    await markTrialExpired(workspaceId)
 
-    console.log('[Webhook] ✅ Subscription deleted, downgraded workspace to free:', workspaceId)
+    console.log('[Webhook] ✅ Subscription deleted, workspace marked as expired:', workspaceId)
 
     // Send notification to Slack
     await sendSlackWebhookNotification({
