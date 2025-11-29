@@ -9,6 +9,8 @@
 // - Batch sends emails via Resend (up to 100 per API call)
 // - Batch updates Firestore (up to 500 per batch)
 
+// triger
+
 import { NextResponse } from 'next/server'
 import { db, FieldValue } from '@/lib/firebase-admin'
 import resend from '@/lib/resend-client'
