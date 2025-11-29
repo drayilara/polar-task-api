@@ -598,6 +598,143 @@ export function taskDueSoonEmailHtml({
   `
 }
 
+export function taskDueTodayEmailHtml({
+  taskTitle,
+  taskDescription,
+  priority,
+  dueDate,
+}: {
+  taskTitle: string
+  taskDescription?: string | null
+  priority?: string | null
+  dueDate?: string | null
+}) {
+  const headerColor = "#EA580C" // orange-600
+  const headerTitle = "Task due today"
+
+  const priorityStyle = resolvePriorityStyle(priority)
+  const priorityLabel = getPriorityLabel(priority)
+
+  return `
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>${headerTitle}</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F8FAFC; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F8FAFC;">
+    <tr>
+      <td style="padding: 40px 20px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto; max-width: 600px; background-color: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding: 32px 32px 24px 32px; text-align: center; background-color: ${headerColor}; border-radius: 16px 16px 0 0;">
+              <h1 style="margin: 0; font-size: 24px; font-weight: 600; color: #FFFFFF; line-height: 32px;">
+                ${headerTitle}
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding: 32px;">
+
+              <p style="margin: 0 0 24px 0; font-size: 16px; line-height: 24px; color: #0F172A;">
+                A task you're working on is <strong style="font-weight: 600;">due today</strong>.
+              </p>
+
+              <!-- Due Today Task Card -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 24px; background-color: #FFF7ED; border-radius: 12px; border-left: 4px solid ${headerColor};">
+                <tr>
+                  <td style="padding: 20px;">
+
+                    <!-- Title with clock icon -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: ${taskDescription ? '12px' : '16px'};">
+                      <tr>
+                        <td style="width: 24px; padding-right: 8px; vertical-align: top;">
+                          <div style="width: 20px; height: 20px; background-color: ${headerColor}; border-radius: 10px; display: inline-block; text-align: center; line-height: 18px; color: #FFFFFF; font-size: 12px; font-weight: bold;">⏰</div>
+                        </td>
+                        <td>
+                          <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #0F172A; line-height: 24px;">
+                            ${taskTitle}
+                          </h2>
+                        </td>
+                      </tr>
+                    </table>
+
+                    ${taskDescription ? `
+                    <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 20px; color: #475569;">
+                      ${taskDescription}
+                    </p>
+                    ` : ""}
+
+                    <!-- Task Meta -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td>
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td style="padding-right: 16px; padding-bottom: 8px;">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                  <tr>
+                                    <td style="padding-right: 8px; font-size: 12px; color: #475569; font-weight: 500;">Priority:</td>
+                                    <td style="padding: 4px 10px; background-color: ${priorityStyle.bg}; border-radius: 8px; font-size: 12px; font-weight: 500; color: ${priorityStyle.color};">
+                                      ${priorityLabel}
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                              ${dueDate ? `
+                              <td style="padding-bottom: 8px;">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                  <tr>
+                                    <td style="padding-right: 8px; font-size: 12px; color: #475569; font-weight: 500;">Due:</td>
+                                    <td style="font-size: 12px; color: ${headerColor}; font-weight: 600;">${dueDate}</td>
+                                  </tr>
+                                </table>
+                              </td>
+                              ` : ""}
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin: 0; font-size: 14px; line-height: 20px; color: #475569;">
+                Open PolarTask in Gmail to complete this task before end of day.
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 24px 32px; border-top: 1px solid #E2E8F0; text-align: center;">
+              <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 16px; color: #475569;">
+                This is an automated notification from PolarTask.
+              </p>
+              <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569;">
+                <a href="https://polartask.cc/privacy" target="_blank" style="color: #4F46E5; text-decoration: none;">Privacy Policy</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `
+}
+
 export function taskOverdueEmailHtml({
   taskTitle,
   taskDescription,
