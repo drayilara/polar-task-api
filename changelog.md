@@ -1,4 +1,9 @@
 # Completed
+v1.1.8 - November 30 2025
+- Get reminders on the day before, day of, and day after a task is due
+- Add custome reminders to tasks, only you get notified ==> Remember to follow on opportunities, 
+- 
+
 v1.1.5 - November 19 2025
 - Task conversations ==> Mentions and comments so your team stops losing context in scattered emails and chats.
 - Saved views ==> Create reusable filter groups for yourself so you can always view what matters to you instantly.
