@@ -1,23 +1,29 @@
 import { Reveal } from '../shared/Reveal';
-import { CaptureIcon, OrganizeIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon } from '../icons/feature-icons';
+import { CaptureIcon, ReminderIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon } from '../icons/feature-icons';
 
 const features = [
   {
-    title: 'Capture tasks instantly',
+    title: 'Capture emails instantly',
     desc: 'Turn client emails into tasks with one click. Keep sender, subject, and full thread context attached automatically.',
     icon: <CaptureIcon />,
     comingSoon: false,
   },
   {
-    title: 'Stay organized in Gmail',
-    desc: 'Kanban boards or list view, quick filters for Today and Overdue, keyboard-first and blazingly fast.',
-    icon: <OrganizeIcon />,
+    title: 'Seamless follow-up',
+    desc: 'Never miss a deadline with due date reminders and custom notifications. Set reminders for any task and get alerted before things slip.',
+    icon: <ReminderIcon />,
     comingSoon: false,
   },
   {
     title: 'Team collaboration',
     desc: 'Assign owners, add comments and links, and keep everyone on the same page without leaving the inbox.',
     icon: <CollabIcon />,
+    comingSoon: false,
+  },
+  {
+    title: 'Seamless project management',
+    desc: 'Kanban boards or list view, quick filters for Today and Overdue, keyboard-first and blazingly fast.',
+    icon: <IntegrationsIcon />,
     comingSoon: false,
   },
   {
@@ -36,12 +42,6 @@ const features = [
     title: 'Attach files seamlessly',
     desc: 'Drop client files, mockups, and deliverables directly into tasks. Keep all your work context in one place, right in Gmail.',
     icon: <FileUploadIcon />,
-    comingSoon: false,
-  },
-  {
-    title: 'Capture from anywhere',
-    desc: 'Turn Slack messages, docs, and other tools into tasks instantly. Connect all your client communication channels into one unified system.',
-    icon: <IntegrationsIcon />,
     comingSoon: false,
   },
 ];
