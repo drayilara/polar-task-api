@@ -368,3 +368,171 @@ export function formatSlackMessage(type: "support" | "feedback", data: any): any
     return { blocks }
   }
 }
+
+/**
+ * Format uninstall notification for Slack
+ */
+export function formatUninstallMessage(data: {
+  uid: string | null
+  email: string | null
+  name: string | null
+  workspaceId: string | null
+  workspaceName: string | null
+  role: string | null
+}): any {
+  const isAnonymous = !data.uid || data.uid === ''
+  const userDisplay = isAnonymous
+    ? 'Anonymous (never logged in)'
+    : `${data.name || 'Unknown'} (${data.email || 'No email'})`
+
+  const blocks: any[] = [
+    {
+      type: "header",
+      text: {
+        type: "plain_text",
+        text: "🚫 Extension Uninstalled",
+      },
+    },
+    {
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User:* ${userDisplay}`,
+      },
+    },
+  ]
+
+  if (!isAnonymous) {
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Workspace:*\n${data.workspaceName || 'N/A'}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Role:*\n${data.role || 'N/A'}`,
+        },
+      ],
+    })
+
+    if (data.workspaceId) {
+      blocks.push({
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Workspace ID:* \`${data.workspaceId}\``,
+        },
+      })
+    }
+
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User ID:* \`${data.uid}\``,
+      },
+    })
+  }
+
+  blocks.push({
+    type: "context",
+    elements: [
+      {
+        type: "mrkdwn",
+        text: `Timestamp: ${new Date().toISOString()}`,
+      },
+    ],
+  })
+
+  return { blocks }
+}
+
+/**
+ * Format uninstall feedback notification for Slack
+ */
+export function formatUninstallFeedbackMessage(data: {
+  feedback: string
+  uid: string | null
+  email: string | null
+  name: string | null
+  workspaceId: string | null
+  workspaceName: string | null
+  role: string | null
+}): any {
+  const isAnonymous = !data.uid || data.uid === ''
+  const userDisplay = isAnonymous
+    ? 'Anonymous (never logged in)'
+    : `${data.name || 'Unknown'} (${data.email || 'No email'})`
+
+  const blocks: any[] = [
+    {
+      type: "header",
+      text: {
+        type: "plain_text",
+        text: "💬 Uninstall Feedback",
+      },
+    },
+    {
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User:* ${userDisplay}`,
+      },
+    },
+    {
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*Feedback:*\n${data.feedback}`,
+      },
+    },
+  ]
+
+  if (!isAnonymous) {
+    blocks.push({
+      type: "section",
+      fields: [
+        {
+          type: "mrkdwn",
+          text: `*Workspace:*\n${data.workspaceName || 'N/A'}`,
+        },
+        {
+          type: "mrkdwn",
+          text: `*Role:*\n${data.role || 'N/A'}`,
+        },
+      ],
+    })
+
+    if (data.workspaceId) {
+      blocks.push({
+        type: "section",
+        text: {
+          type: "mrkdwn",
+          text: `*Workspace ID:* \`${data.workspaceId}\``,
+        },
+      })
+    }
+
+    blocks.push({
+      type: "section",
+      text: {
+        type: "mrkdwn",
+        text: `*User ID:* \`${data.uid}\``,
+      },
+    })
+  }
+
+  blocks.push({
+    type: "context",
+    elements: [
+      {
+        type: "mrkdwn",
+        text: `Timestamp: ${new Date().toISOString()}`,
+      },
+    ],
+  })
+
+  return { blocks }
+}
