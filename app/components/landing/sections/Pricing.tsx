@@ -184,6 +184,9 @@ export function Pricing() {
                 badge="7-day free trial"
               />
             </Reveal>
+            <p className="text-center text-sm text-slate-500 mt-4">
+              Prices exclude any applicable taxes.
+            </p>
           </div>
 
           {/* Changelog Teaser */}

@@ -60,7 +60,7 @@ export function Hero() {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <PrimaryCTA
                 href={process.env.NEXT_PUBLIC_CHROME_STORE_URL || 'https://chrome.google.com/webstore'}
-                label="Add to Chrome"
+                label="Start for free"
                 size="lg"
                 useConversionFlow={true}
               />

@@ -1,5 +1,5 @@
 import { Reveal } from '../shared/Reveal';
-import { CaptureIcon, ReminderIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon } from '../icons/feature-icons';
+import { CaptureIcon, ReminderIcon, CollabIcon, WorkspaceIcon, AICopilotIcon, FileUploadIcon, IntegrationsIcon, ContactIcon } from '../icons/feature-icons';
 
 const features = [
   {
@@ -42,6 +42,12 @@ const features = [
     title: 'Attach files seamlessly',
     desc: 'Drop client files, mockups, and deliverables directly into tasks. Keep all your work context in one place, right in Gmail.',
     icon: <FileUploadIcon />,
+    comingSoon: false,
+  },
+  {
+    title: 'Contact management',
+    desc: 'Save all contacts related to a project in one place. See conversations and activity with any contact in one click — no more digging through spreadsheets.',
+    icon: <ContactIcon />,
     comingSoon: false,
   },
 ];

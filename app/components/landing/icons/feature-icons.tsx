@@ -107,3 +107,17 @@ export function ReminderIcon() {
     </svg>
   );
 }
+
+export function ContactIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="contactIconTitle">
+      <title id="contactIconTitle">Contact management icon</title>
+      {/* Back person (slightly offset) */}
+      <path d="M22 19v-1.5a3 3 0 0 0-3-3h-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="15" cy="7" r="3" stroke="currentColor" strokeWidth="2"/>
+      {/* Front person */}
+      <path d="M14 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="8" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+    </svg>
+  );
+}

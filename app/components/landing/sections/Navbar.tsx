@@ -64,7 +64,7 @@ export function Navbar({ isLandingPage = true }: NavbarProps) {
           <div className="hidden md:block">
             <PrimaryCTA
               href={process.env.NEXT_PUBLIC_CHROME_STORE_URL || 'https://chrome.google.com/webstore'}
-              label="Add to Chrome"
+              label="Start for free"
               useConversionFlow={true}
             />
           </div>
