@@ -228,3 +228,132 @@ function formatAmount(amount: number, currency: string): string {
   const amountInDollars = amount / 100
   return `${currency.toUpperCase()} ${amountInDollars.toFixed(2)}`
 }
+
+// ============================================================================
+// Setup Failure Notifications
+// ============================================================================
+
+export interface SetupFailureData {
+  userId: string
+  email: string | null
+  step: 'user_creation' | 'workspace_creation' | 'validation'
+  error: string
+  attempts: number
+  timestamp: string
+  userAgent?: string
+}
+
+/**
+ * Send a Slack notification for user setup failures
+ *
+ * This is called when a new user's setup fails after all retry attempts.
+ * It alerts the team so they can investigate and potentially help the user.
+ */
+export async function sendSetupFailureNotification(data: SetupFailureData): Promise<void> {
+  if (!SLACK_WEBHOOK_URL) {
+    console.log('[Slack] No webhook URL configured, skipping setup failure notification')
+    return
+  }
+
+  try {
+    const stepLabels: Record<string, string> = {
+      user_creation: 'User Document Creation',
+      workspace_creation: 'Workspace Creation',
+      validation: 'Setup Validation'
+    }
+
+    const blocks: any[] = [
+      {
+        type: 'header',
+        text: {
+          type: 'plain_text',
+          text: '🚨 User Setup Failed',
+          emoji: true
+        }
+      },
+      {
+        type: 'section',
+        text: {
+          type: 'mrkdwn',
+          text: `A new user's setup failed after *${data.attempts}* attempts. Please investigate.`
+        }
+      },
+      {
+        type: 'section',
+        fields: [
+          {
+            type: 'mrkdwn',
+            text: `*User ID:*\n\`${data.userId}\``
+          },
+          {
+            type: 'mrkdwn',
+            text: `*Email:*\n${data.email || 'Not available'}`
+          },
+          {
+            type: 'mrkdwn',
+            text: `*Failed Step:*\n${stepLabels[data.step] || data.step}`
+          },
+          {
+            type: 'mrkdwn',
+            text: `*Attempts:*\n${data.attempts}`
+          }
+        ]
+      },
+      {
+        type: 'section',
+        text: {
+          type: 'mrkdwn',
+          text: `*Error:*\n\`\`\`${data.error}\`\`\``
+        }
+      }
+    ]
+
+    // Add user agent if available
+    if (data.userAgent) {
+      blocks.push({
+        type: 'section',
+        text: {
+          type: 'mrkdwn',
+          text: `*User Agent:*\n\`${data.userAgent}\``
+        }
+      })
+    }
+
+    // Add timestamp
+    blocks.push({
+      type: 'context',
+      elements: [
+        {
+          type: 'mrkdwn',
+          text: `Timestamp: ${data.timestamp}`
+        }
+      ]
+    })
+
+    // Add divider
+    blocks.push({
+      type: 'divider'
+    })
+
+    const payload: SlackWebhookPayload = {
+      blocks,
+      text: `User setup failed for ${data.email || data.userId}`
+    }
+
+    const response = await fetch(SLACK_WEBHOOK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    })
+
+    if (!response.ok) {
+      console.error('[Slack] Failed to send setup failure notification:', response.status, response.statusText)
+    } else {
+      console.log('[Slack] Setup failure notification sent successfully for user:', data.userId)
+    }
+  } catch (error) {
+    console.error('[Slack] Error sending setup failure notification:', error)
+  }
+}

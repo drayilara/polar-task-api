@@ -3,18 +3,14 @@ export function inviteEmailHtml({
     inviterEmail,
     workspaceName,
     url,
-    chromeStoreUrl,
     invitedEmail,
   }: {
     inviterName?: string | null
     inviterEmail?: string | null
     workspaceName?: string | null
     url: string
-    chromeStoreUrl?: string
     invitedEmail?: string
   }) {
-    const storeUrl = chromeStoreUrl || 'https://chrome.google.com/webstore'
-
     return `
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -68,46 +64,20 @@ export function inviteEmailHtml({
               </table>
               ` : ''}
 
-              <!-- Primary CTA: Install Extension -->
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 16px;">
-                <tr>
-                  <td style="text-align: center;">
-                    <a href="${storeUrl}" target="_blank" style="display: inline-block; background-color: #4F46E5; color: #FFFFFF; font-size: 16px; font-weight: 500; text-decoration: none; padding: 14px 32px; border-radius: 16px; min-width: 200px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);">
-                      Install PolarTask
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Secondary CTA: Join Workspace -->
+              <!-- Primary CTA: Join Workspace -->
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 32px;">
                 <tr>
                   <td style="text-align: center;">
-                    <a href="${url}" target="_blank" style="display: inline-block; background-color: #FFFFFF; color: #0F172A; font-size: 16px; font-weight: 500; text-decoration: none; padding: 14px 32px; border-radius: 16px; min-width: 200px; border: 2px solid #E2E8F0;">
+                    <a href="${url}" target="_blank" style="display: inline-block; background-color: #4F46E5; color: #FFFFFF; font-size: 16px; font-weight: 500; text-decoration: none; padding: 14px 32px; border-radius: 16px; min-width: 200px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);">
                       Join ${workspaceName || 'Workspace'}
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <!-- Instructions -->
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F8FAFC; border-radius: 12px; margin-bottom: 24px;">
-                <tr>
-                  <td style="padding: 20px;">
-                    <p style="margin: 0 0 12px 0; font-size: 13px; font-weight: 600; color: #0F172A; line-height: 16px;">
-                      Getting started:
-                    </p>
-                    <ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 20px; color: #475569;">
-                      <li style="margin-bottom: 8px;">Click "Install PolarTask" to add the extension to Chrome</li>
-                      <li>Open Gmail and click "Join ${workspaceName || 'Workspace'}" to accept the invitation</li>
-                    </ol>
-                  </td>
-                </tr>
-              </table>
-
               <!-- Fallback Link -->
               <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 16px; color: #475569;">
-                If the buttons don't work, copy and paste this link:
+                If the button doesn't work, copy and paste this link:
               </p>
               <p style="margin: 0; padding: 12px; background-color: #F8FAFC; border-radius: 8px; font-size: 12px; line-height: 16px; color: #0F172A; word-break: break-all; font-family: 'Courier New', monospace;">
                 ${url}

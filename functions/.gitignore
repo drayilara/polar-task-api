@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+lib/
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Local env
+.env
+.env.local

@@ -1,17 +1,57 @@
 import resend from '@/lib/resend-client';
 import { NextRequest, NextResponse } from 'next/server'
 import { inviteEmailHtml } from '@/lib/email-templates/invite-html'
+import { boardInviteEmailHtml } from '@/lib/email-templates/board-invite-html'
 import { notifyErrorToSlack } from '@/lib/slack'
 
 export async function POST(request: NextRequest) {
   try {
-    const { inviteId, workspaceId, workspaceName, inviterName, inviterEmail, email } =
-      await request.json()
+    const {
+      inviteId,
+      workspaceId,
+      workspaceName,
+      inviterName,
+      inviterEmail,
+      email,
+      inviteType = 'workspace', // 'workspace' or 'board'
+      projectNames = [], // For board invites
+      role = 'member',
+    } = await request.json()
 
-    const subject = `You've been invited to PolarTask${workspaceName ? ` – ${workspaceName}` : ''}`
-    const url = `https://mail.google.com/mail/u/#polartask?inviteId=${inviteId}&workspaceId=${workspaceId}&email=${encodeURIComponent(email)}&workspaceName=${encodeURIComponent(workspaceName || 'PolarTask')}`
-    const chromeStoreUrl = process.env.CHROME_STORE_URL
-    const html = inviteEmailHtml({ inviterName, inviterEmail, workspaceName, url, chromeStoreUrl, invitedEmail: email })
+    // Build the web claiming URL (environment-based)
+    const baseUrl = process.env.APP_URL || 'https://polartask.cc'
+    const url = `${baseUrl}/invite?inviteId=${inviteId}`
+
+    let subject: string
+    let html: string
+
+    if (inviteType === 'board' && projectNames.length > 0) {
+      // Board invite
+      const boardCount = projectNames.length
+      subject = boardCount === 1
+        ? `You're invited to the "${projectNames[0]}" board on PolarTask`
+        : `You're invited to ${boardCount} boards on PolarTask`
+
+      html = boardInviteEmailHtml({
+        inviterName,
+        inviterEmail,
+        workspaceName,
+        boardNames: projectNames,
+        url,
+        invitedEmail: email,
+        role,
+      })
+    } else {
+      // Workspace invite (default)
+      subject = `You've been invited to PolarTask${workspaceName ? ` – ${workspaceName}` : ''}`
+      html = inviteEmailHtml({
+        inviterName,
+        inviterEmail,
+        workspaceName,
+        url,
+        invitedEmail: email,
+      })
+    }
 
     console.log('[send-invite] Sending email to:', email)
 

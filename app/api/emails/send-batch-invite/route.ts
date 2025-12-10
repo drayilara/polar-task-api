@@ -1,6 +1,7 @@
 import resend from '@/lib/resend-client';
 import { NextRequest, NextResponse } from 'next/server'
 import { inviteEmailHtml } from '@/lib/email-templates/invite-html'
+import { boardInviteEmailHtml } from '@/lib/email-templates/board-invite-html'
 import { notifyErrorToSlack } from '@/lib/slack'
 
 export async function POST(request: NextRequest) {
@@ -13,20 +14,45 @@ export async function POST(request: NextRequest) {
 
       console.log(`[send-batch-invite] Sending batch of ${invites.length} invites`)
 
-      const chromeStoreUrl = process.env.CHROME_STORE_URL
-
       // Prepare batch emails
       const emails = invites.map((invite: any) => {
-        const subject = `You've been invited to PolarTask${invite.workspaceName ? ` – ${invite.workspaceName}` : ''}`
-        const url = `https://mail.google.com/mail/u/#polartask?inviteId=${invite.inviteId}&workspaceId=${invite.workspaceId}&email=${encodeURIComponent(invite.email)}&workspaceName=${encodeURIComponent(invite.workspaceName || 'PolarTask')}`
-        const html = inviteEmailHtml({
-          inviterName: invite.inviterName,
-          inviterEmail: invite.inviterEmail,
-          workspaceName: invite.workspaceName,
-          url,
-          chromeStoreUrl,
-          invitedEmail: invite.email,
-        })
+        // Build the web claiming URL (environment-based)
+        const baseUrl = process.env.APP_URL || 'https://polartask.cc'
+        const url = `${baseUrl}/invite?inviteId=${invite.inviteId}`
+        const inviteType = invite.inviteType || 'workspace'
+        const projectNames = invite.projectNames || []
+        const role = invite.role || 'member'
+
+        let subject: string
+        let html: string
+
+        if (inviteType === 'board' && projectNames.length > 0) {
+          // Board invite
+          const boardCount = projectNames.length
+          subject = boardCount === 1
+            ? `You're invited to the "${projectNames[0]}" board on PolarTask`
+            : `You're invited to ${boardCount} boards on PolarTask`
+
+          html = boardInviteEmailHtml({
+            inviterName: invite.inviterName,
+            inviterEmail: invite.inviterEmail,
+            workspaceName: invite.workspaceName,
+            boardNames: projectNames,
+            url,
+            invitedEmail: invite.email,
+            role,
+          })
+        } else {
+          // Workspace invite (default)
+          subject = `You've been invited to PolarTask${invite.workspaceName ? ` – ${invite.workspaceName}` : ''}`
+          html = inviteEmailHtml({
+            inviterName: invite.inviterName,
+            inviterEmail: invite.inviterEmail,
+            workspaceName: invite.workspaceName,
+            url,
+            invitedEmail: invite.email,
+          })
+        }
 
         return {
           from: 'Sodiq <sodiq@polartask.cc>',
